@@ -1,5 +1,5 @@
 "use client";
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useId } from "react";
 import Link from "next/link";
 import { useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/api";
@@ -32,23 +32,27 @@ function ChapterRow({
       }`}
     >
       {showAdmin && (
-        <input
-          type="checkbox"
-          checked={selected}
-          onChange={() => onToggleSelect(chapter.id)}
-          className="w-5 h-5 rounded border-hairline bg-raised text-accent focus:ring-accent cursor-pointer shrink-0 accent-[var(--color-accent)]"
-        />
+        // 44px hit area around the 20px box; -m-3 keeps the row's spacing.
+        <label className="-m-3 flex size-11 shrink-0 cursor-pointer items-center justify-center">
+          <input
+            type="checkbox"
+            checked={selected}
+            onChange={() => onToggleSelect(chapter.id)}
+            aria-label={`Chọn chương ${chapter.chapter_index + 1}`}
+            className="w-5 h-5 rounded border-field bg-raised text-accent focus:ring-accent cursor-pointer accent-[var(--color-accent)]"
+          />
+        </label>
       )}
-      <span className="font-mono text-[10px] tracking-wider text-text-faint w-8 shrink-0 text-right">
+      <span className="font-mono text-xs text-text-faint w-8 shrink-0 text-right">
         {chapter.chapter_index + 1}
       </span>
       <div className="flex-1 min-w-0">
         {editBasePath ? (
-          <Link href={`${editBasePath}${chapter.id}`} className="group block">
+          <Link href={`${editBasePath}${chapter.id}`} className="group flex min-h-11 flex-col justify-center">
             <p className="text-sm font-medium text-text truncate group-hover:text-accent transition-colors">
               {chapter.title}
             </p>
-            <p className="font-mono text-[10px] tracking-wider uppercase text-text-faint mt-0.5">
+            <p className="text-xs text-text-faint mt-0.5">
               {chapter.word_count.toLocaleString()} từ
             </p>
           </Link>
@@ -57,7 +61,7 @@ function ChapterRow({
             <p className="text-sm font-medium text-text truncate">
               {chapter.title}
             </p>
-            <p className="font-mono text-[10px] tracking-wider uppercase text-text-faint mt-0.5">
+            <p className="text-xs text-text-faint mt-0.5">
               {chapter.word_count.toLocaleString()} từ
             </p>
           </>
@@ -68,7 +72,7 @@ function ChapterRow({
           <>
             <Link
               href={`/read?id=${bookId}&chapter=${chapter.id}`}
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center text-text-mute hover:text-accent bg-raised-hi hover:bg-accent/15 rounded-md transition-colors"
+              className="flex min-h-11 min-w-11 items-center justify-center rounded-lg bg-raised-hi text-text-mute transition-[color,background-color,transform] hover:bg-hairline hover:text-text active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
               title="Đọc"
             >
               <svg
@@ -87,7 +91,7 @@ function ChapterRow({
             </Link>
             <Link
               href={`/listen?id=${bookId}&chapter=${chapter.id}`}
-              className="flex min-h-11 min-w-11 items-center justify-center rounded-md bg-accent text-ink shadow-[0_0_12px_var(--color-accent-glow)] transition-[background-color,transform] hover:bg-accent-dim active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
+              className="flex min-h-11 min-w-11 items-center justify-center rounded-lg bg-raised-hi text-accent transition-[color,background-color,transform] hover:bg-accent hover:text-ink active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
               title="Nghe"
             >
               <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 14 14">
@@ -114,10 +118,11 @@ function PaginationButton({
   return (
     <button
       onClick={() => onClick(page)}
-      className={`min-w-10 h-10 px-2 text-sm font-medium rounded-md transition-colors ${
+      aria-current={isActive ? "page" : undefined}
+      className={`min-w-11 h-11 px-2 font-mono text-sm font-medium rounded-lg transition-colors ${
         isActive
-          ? "bg-accent text-ink shadow-[0_0_12px_var(--color-accent-glow)]"
-          : "text-text-mute hover:bg-raised-hi"
+          ? "bg-text text-ink"
+          : "text-text-mute hover:bg-raised-hi hover:text-text"
       }`}
     >
       {page}
@@ -134,6 +139,7 @@ function Pagination({
   totalPages: number;
   onPageChange: (p: number) => void;
 }) {
+  const jumpId = useId();
   const [inputVal, setInputVal] = useState("");
 
   if (totalPages <= 1) return null;
@@ -172,7 +178,8 @@ function Pagination({
         <button
           onClick={() => onPageChange(page - 1)}
           disabled={page <= 1}
-          className="h-10 px-3 text-sm font-medium rounded-md text-text-mute hover:bg-raised-hi disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+          aria-label="Trang trước"
+          className="h-11 px-3 text-sm font-medium rounded-lg text-text-mute hover:bg-raised-hi hover:text-text disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
         >
           <svg
             className="w-4 h-4"
@@ -210,7 +217,8 @@ function Pagination({
         <button
           onClick={() => onPageChange(page + 1)}
           disabled={page >= totalPages}
-          className="h-10 px-3 text-sm font-medium rounded-md text-text-mute hover:bg-raised-hi disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+          aria-label="Trang sau"
+          className="h-11 px-3 text-sm font-medium rounded-lg text-text-mute hover:bg-raised-hi hover:text-text disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
         >
           <svg
             className="w-4 h-4"
@@ -232,24 +240,25 @@ function Pagination({
         onSubmit={handleGo}
         className="flex items-center justify-center gap-2"
       >
-        <span className="font-mono text-[10px] tracking-widest uppercase text-text-faint">
+        <label htmlFor={jumpId} className="text-sm text-text-mute">
           Đến trang
-        </span>
+        </label>
         <input
+          id={jumpId}
           type="number"
           min={1}
           max={totalPages}
           value={inputVal}
           onChange={(e) => setInputVal(e.target.value)}
           placeholder={String(page)}
-          className="w-14 h-8 text-sm text-center border border-hairline rounded-md bg-raised text-text focus:outline-none focus:ring-1 focus:ring-accent focus:border-accent"
+          className="w-16 h-11 font-mono text-base text-center border border-field rounded-lg bg-raised text-text focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent"
         />
-        <span className="font-mono text-[10px] tracking-widest uppercase text-text-faint">
+        <span className="font-mono text-sm text-text-mute">
           / {totalPages}
         </span>
         <button
           type="submit"
-          className="h-8 px-3 font-mono text-[10px] tracking-widest uppercase text-accent border border-accent/40 rounded-md hover:bg-accent/10 transition-colors"
+          className="h-11 px-4 text-sm font-medium text-text border border-hairline bg-raised rounded-lg hover:bg-raised-hi transition-colors"
         >
           Đến
         </button>
@@ -347,7 +356,7 @@ export function ChapterList({
 
   if (chapters.length === 0 && page === 1) {
     return (
-      <div className="text-center py-12 text-text-faint text-sm italic">
+      <div className="text-center py-12 text-text-mute text-base">
         Đang phân tích chương...
       </div>
     );
@@ -356,14 +365,14 @@ export function ChapterList({
   return (
     <div aria-label={`${total} chương`}>
       {admin && selected.size > 0 && (
-        <div className="flex items-center justify-between mb-3 px-4 py-2.5 bg-vermillion/10 border border-vermillion/30 rounded-md">
+        <div className="flex items-center justify-between mb-3 px-4 py-2.5 bg-vermillion/10 border border-vermillion/30 rounded-lg">
           <span className="text-sm font-medium text-vermillion">
             Đã chọn {selected.size} chương
           </span>
           <button
             onClick={handleBulkDelete}
             disabled={bulkDeleting}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-ink bg-vermillion hover:bg-vermillion-dim rounded-md transition-colors disabled:opacity-50"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-ink bg-vermillion hover:bg-vermillion-dim rounded-lg transition-colors disabled:opacity-50"
           >
             {bulkDeleting ? (
               <svg
@@ -404,7 +413,7 @@ export function ChapterList({
           </button>
         </div>
       )}
-      <div className="bg-surface rounded-md ring-1 ring-hairline overflow-hidden">
+      <div className="bg-surface rounded-2xl border border-hairline-soft overflow-hidden">
         {admin && (
           <div className="flex items-center gap-3 px-4 py-2.5 border-b border-hairline-soft bg-raised">
             <input
@@ -414,7 +423,7 @@ export function ChapterList({
               onChange={toggleSelectAll}
               className="w-5 h-5 rounded border-hairline bg-raised text-accent focus:ring-accent cursor-pointer accent-[var(--color-accent)]"
             />
-            <span className="font-mono text-[10px] tracking-widest uppercase text-text-mute">
+            <span className="text-xs text-text-mute">
               {allCurrentSelected ? "Bỏ chọn tất cả" : "Chọn tất cả trang này"}
             </span>
           </div>

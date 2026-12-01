@@ -29,12 +29,12 @@ function BookRow({
     <div
       className={`flex items-center gap-3 sm:gap-4 px-4 py-3 rounded-xl border transition-colors ${
         book.is_featured
-          ? "bg-gold/10 dark:bg-gold/30 border-gold/30 dark:border-gold/30"
-          : "bg-surface dark:bg-raised border-hairline-soft dark:border-hairline/60"
+          ? "bg-gold/10 border-gold/30"
+          : "bg-surface border-hairline-soft"
       }`}
     >
       {/* Cover thumbnail */}
-      <div className="flex-none w-10 h-14 rounded-lg overflow-hidden bg-accent/15 dark:bg-accent/40 relative">
+      <div className="image-outline flex-none w-10 h-14 rounded-md overflow-hidden bg-raised relative">
         {book.cover_url ? (
           <Image
             src={book.cover_url}
@@ -69,7 +69,7 @@ function BookRow({
             {book.title}
           </span>
           {book.is_featured && (
-            <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-gold/15 dark:bg-amber-900/50 text-gold dark:text-gold flex-none">
+            <span className="inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full bg-gold/15 text-gold flex-none">
               <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
                 <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
               </svg>
@@ -83,7 +83,7 @@ function BookRow({
         {book.status === "error" && (
           <Link
             href={`/admin/edit-book?id=${book.id}`}
-            className="inline-flex items-center gap-1 mt-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-vermillion/10 dark:bg-vermillion/20 text-vermillion hover:bg-vermillion/20 transition-colors"
+            className="inline-flex items-center gap-1 mt-1 text-xs font-medium px-2 py-0.5 rounded-full bg-vermillion/10 dark:bg-vermillion/20 text-vermillion hover:bg-vermillion/20 transition-colors"
             title={book.error_message ?? "Phân tích thất bại"}
           >
             <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -98,7 +98,7 @@ function BookRow({
       <div className="flex items-center gap-2 flex-none">
         <Link
           href={`/admin/edit-book?id=${book.id}`}
-          className="p-1.5 rounded-lg text-text-mute hover:text-accent dark:hover:text-accent hover:bg-accent/15 dark:hover:bg-accent/40 transition-colors"
+          className="inline-flex size-11 items-center justify-center rounded-lg text-text-mute hover:bg-raised-hi hover:text-text transition-colors"
           title="Chỉnh sửa"
         >
           <svg
@@ -117,10 +117,10 @@ function BookRow({
         </Link>
         <button
           onClick={() => onFeature(book)}
-          className={`p-1.5 rounded-lg transition-colors ${
+          className={`inline-flex size-11 items-center justify-center rounded-lg transition-colors ${
             book.is_featured
-              ? "text-gold bg-gold/15 dark:bg-amber-900/40 hover:bg-amber-200 dark:hover:bg-amber-900/60"
-              : "text-text-mute hover:text-gold hover:bg-gold/10 dark:hover:bg-gold/30"
+              ? "text-gold bg-gold/15 hover:bg-gold/25"
+              : "text-text-mute hover:text-gold hover:bg-raised-hi"
           }`}
           title={book.is_featured ? "Bỏ spotlight" : "Đặt làm spotlight"}
         >
@@ -164,8 +164,8 @@ function FeatureModal({
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center">
       {/* Backdrop */}
       <div className="absolute inset-0 bg-black/50" onClick={onClose} />
-      <div className="relative z-10 w-full sm:max-w-sm mx-auto bg-surface dark:bg-surface rounded-t-2xl sm:rounded-2xl shadow-2xl px-5 py-6 animate-in">
-        <h3 className="text-base font-semibold text-text dark:text-text mb-1">
+      <div className="relative z-10 w-full sm:max-w-sm mx-auto bg-surface dark:bg-surface rounded-t-2xl sm:rounded-2xl px-5 py-6 animate-in">
+        <h3 className="text-base font-medium text-text dark:text-text mb-1">
           Đặt spotlight
         </h3>
         <p className="text-sm text-text-mute dark:text-text-mute mb-4 line-clamp-1">
@@ -181,10 +181,11 @@ function FeatureModal({
                 setLabel(p.value);
                 setCustom(false);
               }}
-              className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors border ${
+              aria-pressed={!custom && label === p.value}
+              className={`min-h-11 px-4 rounded-full text-sm font-medium transition-colors border ${
                 !custom && label === p.value
-                  ? "bg-gold text-white border-amber-500"
-                  : "border-hairline-soft dark:border-hairline text-text-dim dark:text-text-mute hover:border-amber-400 hover:text-gold"
+                  ? "bg-text text-ink border-text"
+                  : "border-hairline bg-raised text-text-dim hover:border-field hover:text-text"
               }`}
             >
               {p.label}
@@ -192,10 +193,11 @@ function FeatureModal({
           ))}
           <button
             onClick={() => setCustom(true)}
-            className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors border ${
+            aria-pressed={custom}
+            className={`min-h-11 px-4 rounded-full text-sm font-medium transition-colors border ${
               custom
-                ? "bg-accent text-white border-accent"
-                : "border-hairline-soft dark:border-hairline text-text-dim dark:text-text-mute hover:border-accent/40 hover:text-accent"
+                ? "bg-text text-ink border-text"
+                : "border-hairline bg-raised text-text-dim hover:border-field hover:text-text"
             }`}
           >
             Tùy chỉnh…
@@ -210,14 +212,14 @@ function FeatureModal({
             onChange={(e) => setLabel(e.target.value)}
             placeholder="Nhập nhãn tùy chỉnh…"
             maxLength={30}
-            className="w-full mb-4 px-3.5 py-2.5 text-sm rounded-xl border border-hairline-soft dark:border-hairline bg-surface dark:bg-raised text-text dark:text-text placeholder-text-faint focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition"
+            className="mb-4 px-3.5 h-12 w-full rounded-lg border border-field bg-raised text-base text-text placeholder:text-text-faint outline-none transition-colors focus:border-accent focus:ring-2 focus:ring-accent/40"
           />
         )}
 
         <div className="flex gap-3">
           <button
             onClick={() => onConfirm(label.trim() || "Nổi bật")}
-            className="flex-1 bg-gold hover:bg-amber-400 text-white font-semibold py-2.5 rounded-xl text-sm transition-colors"
+            className="flex-1 h-11 bg-accent hover:bg-accent-dim text-ink font-medium rounded-lg text-sm transition-colors"
           >
             Xác nhận
           </button>
@@ -327,7 +329,7 @@ export default function ManageBooksClient() {
       <nav className="flex items-center gap-1.5 text-sm text-text-mute dark:text-text-mute mb-6">
         <Link
           href="/"
-          className="hover:text-accent dark:hover:text-accent transition-colors"
+          className="-ml-1 inline-flex min-h-11 items-center rounded-lg px-1 transition-colors hover:text-text"
         >
           Thư viện
         </Link>
@@ -351,7 +353,7 @@ export default function ManageBooksClient() {
 
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-text dark:text-text">
+          <h1 className="text-2xl font-medium text-text dark:text-text">
             Quản lý truyện
           </h1>
           <p className="text-sm text-text-mute dark:text-text-mute mt-0.5">
@@ -359,7 +361,7 @@ export default function ManageBooksClient() {
           </p>
         </div>
         {books && (
-          <span className="text-xs font-medium text-text-mute dark:text-text-mute bg-raised dark:bg-raised px-3 py-1.5 rounded-full tabular-nums">
+          <span className="whitespace-nowrap text-sm text-text-mute tabular-nums">
             {books.length} truyện
           </span>
         )}
@@ -367,7 +369,7 @@ export default function ManageBooksClient() {
 
       {/* Current spotlight info banner */}
       {featured && (
-        <div className="flex items-center gap-3 bg-gold/10 dark:bg-gold/30 border border-gold/30 dark:border-gold/30 rounded-xl px-4 py-3 mb-5">
+        <div className="flex items-center gap-3 bg-gold/10 border border-gold/30 rounded-lg px-4 py-2 mb-5">
           <svg
             className="w-5 h-5 text-gold flex-none"
             fill="currentColor"
@@ -376,10 +378,10 @@ export default function ManageBooksClient() {
             <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
           </svg>
           <div className="flex-1 min-w-0">
-            <p className="text-xs font-semibold text-gold dark:text-gold mb-0.5">
+            <p className="text-xs font-medium text-gold mb-0.5">
               Đang spotlight · {featured.featured_label ?? "Nổi bật"}
             </p>
-            <p className="text-sm text-amber-800 dark:text-amber-200 truncate font-medium">
+            <p className="text-sm text-text truncate font-medium">
               {featured.title}
             </p>
           </div>
@@ -387,7 +389,7 @@ export default function ManageBooksClient() {
             onClick={() =>
               featureMutation.mutate({ id: featured.id, is_featured: false })
             }
-            className="text-xs text-gold dark:text-gold hover:underline flex-none"
+            className="inline-flex min-h-11 items-center px-2 text-sm font-medium text-text-dim underline-offset-4 hover:text-text hover:underline flex-none"
           >
             Bỏ
           </button>
@@ -414,7 +416,7 @@ export default function ManageBooksClient() {
           placeholder="Tìm theo tên hoặc tác giả…"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full pl-9 pr-4 py-2.5 text-sm rounded-xl border border-hairline-soft dark:border-hairline bg-surface dark:bg-raised text-text dark:text-text placeholder-text-faint dark:placeholder-text-faint focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition"
+          className="pl-9 pr-4 [&::-webkit-search-cancel-button]:appearance-none h-12 w-full rounded-lg border border-field bg-raised text-base text-text placeholder:text-text-faint outline-none transition-colors focus:border-accent focus:ring-2 focus:ring-accent/40"
         />
         {search && (
           <button
@@ -486,7 +488,7 @@ export default function ManageBooksClient() {
 
       {/* Toast */}
       {toastMsg && (
-        <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-surface dark:bg-raised text-white dark:text-text text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg animate-in whitespace-nowrap">
+        <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-raised-hi border border-hairline text-text text-sm font-medium px-4 py-2.5 rounded-lg animate-in whitespace-nowrap">
           {toastMsg}
         </div>
       )}

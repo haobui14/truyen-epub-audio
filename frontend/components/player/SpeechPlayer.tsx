@@ -172,28 +172,23 @@ export function SpeechPlayer() {
   const voiceLabel = VOICE_LABELS[voice] ?? voice.replace(/^native:/, "");
   const nativeVoiceOpt = nativeVoices.find((v) => v.value === voice);
   const browserVoiceOpt = browserVoices.find((v) => v.value === voice);
+  // Sentence case, like every other label: no forced capitals.
   const voiceBadge = voice.startsWith("native:")
     ? voice === "native:vi-VN-default" || !nativeVoiceOpt
-      ? "GIỌNG HỆ THỐNG · VI-VN"
-      : `${nativeVoiceOpt.label.toUpperCase()} · VI-VN`
+      ? "Giọng hệ thống · vi-VN"
+      : `${nativeVoiceOpt.label} · vi-VN`
     : voice.startsWith("browser:")
-      ? `${(browserVoiceOpt?.label ?? "Giọng thiết bị").toUpperCase()} · VI-VN`
-      : voiceLabel.toUpperCase();
+      ? `${browserVoiceOpt?.label ?? "Giọng thiết bị"} · vi-VN`
+      : voiceLabel;
   const supportsChapterEndSleep =
     isNative && typeof getTtsBridge()?.setSleepAtChapterEnd === "function";
 
   return (
     <div className="w-full">
-      {/* Hero halo + cover with breathing glow + 讀 seal.
+      {/* Cover + 讀 seal on the flat ground (the jade halo is retired).
           Cover height capped against the viewport so the play button stays
           above the fold on Android phones (412×892 ≈ ~700px usable). */}
-      <div
-        className="relative -mx-4 sm:-mx-6 px-4 sm:px-6 pt-2 pb-1"
-        style={{
-          background:
-            "radial-gradient(140% 50% at 50% -10%, oklch(0.30 0.07 165 / 0.40) 0%, transparent 55%)",
-        }}
-      >
+      <div className="relative -mx-4 sm:-mx-6 px-4 sm:px-6 pt-2 pb-1">
         <div className="flex justify-center pt-1 pb-2">
           <div
             className="relative aspect-[4/5]"
@@ -201,13 +196,17 @@ export function SpeechPlayer() {
               width: "min(180px, 32vh)",
             }}
           >
-            <div className="image-outline h-full w-full overflow-hidden rounded-lg bg-raised shadow-[0_30px_60px_rgba(0,0,0,0.55)]">
+            {/* `relative`: a `fill` image needs a positioned parent (Next warned
+                on every visit). `loading="eager"`: this cover is the page's
+                largest above-the-fold paint, so it must not wait to lazy-load. */}
+            <div className="image-outline relative h-full w-full overflow-hidden rounded-lg bg-raised">
               {book.cover_url ? (
                 <Image
                   src={book.cover_url}
                   alt={book.title}
                   fill
                   sizes="220px"
+                  loading="eager"
                   className="object-cover"
                 />
               ) : (
@@ -230,36 +229,30 @@ export function SpeechPlayer() {
               }}
               aria-hidden="true"
             >
-              <span className="font-display text-xl leading-none font-semibold">
+              <span className="font-display text-xl leading-none font-medium">
                 讀
               </span>
             </div>
-            <div
-              className={`absolute -inset-2.5 rounded-xl border border-accent pointer-events-none ${
-                isPlaying ? "animate-breathe" : ""
-              }`}
-              style={{ opacity: 0.25 }}
-            />
           </div>
         </div>
       </div>
 
       {/* Title + meta */}
       <div className="px-1 sm:px-2 pt-1 pb-2">
-        <h2 className="font-display text-xl sm:text-2xl text-text leading-tight line-clamp-2">
+        <h2 className="font-display text-xl sm:text-2xl text-text leading-snug line-clamp-2">
           {chapter.title}
         </h2>
         <div className="flex items-center gap-2 mt-1 text-xs sm:text-sm text-text-mute min-w-0">
           <span className="truncate">{book.title}</span>
           <span className="text-text-faint">·</span>
-          <span className="font-mono text-[9px] sm:text-[10px] tracking-widest text-accent shrink-0">
+          <span className="text-xs font-medium text-text-mute shrink-0">
             {voiceBadge}
           </span>
         </div>
       </div>
 
       {nativeTtsError && (
-        <div className="flex items-start gap-2 px-3 py-2.5 mb-3 rounded-md bg-vermillion/10 border border-vermillion/30" role="alert" aria-live="assertive">
+        <div className="flex items-start gap-2 px-3 py-2.5 mb-3 rounded-lg bg-vermillion/10 border border-vermillion/30" role="alert" aria-live="assertive">
           <svg
             className="w-4 h-4 text-vermillion shrink-0 mt-0.5"
             fill="currentColor"
@@ -309,7 +302,7 @@ export function SpeechPlayer() {
       )}
 
       {showBatteryHint && !nativeTtsError && (
-        <div className="flex items-start gap-2 px-3 py-2.5 mb-3 rounded-md bg-gold/10 border border-gold/30">
+        <div className="flex items-start gap-2 px-3 py-2.5 mb-3 rounded-lg bg-gold/10 border border-gold/30">
           <svg
             className="w-4 h-4 text-gold shrink-0 mt-0.5"
             fill="currentColor"
@@ -397,7 +390,7 @@ export function SpeechPlayer() {
             })}
           </span>
         </div>
-        <div className="flex justify-between items-center mt-1.5 font-mono text-[10px] tracking-widest tabular-nums text-text-faint">
+        <div className="flex justify-between items-center mt-1.5 font-mono text-xs tabular-nums text-text-faint">
           {totalChunks > 0 ? (
             mode === "full" ? (
               <>
@@ -415,7 +408,7 @@ export function SpeechPlayer() {
               </>
             )
           ) : (
-            <span className="font-sans normal-case tracking-normal italic text-text-faint">
+            <span className="font-sans text-text-mute">
               {isLoadingText
                 ? "Đang tải..."
                 : !track.text && mode !== "full"
@@ -428,7 +421,7 @@ export function SpeechPlayer() {
 
       {/* Status line — only takes up space when there's something to say */}
       <div
-        className="flex items-center justify-center font-mono text-[10px] uppercase tracking-widest empty:hidden"
+        className="flex items-center justify-center text-xs empty:hidden"
         role="status"
         aria-live="polite"
         aria-atomic="true"
@@ -478,7 +471,7 @@ export function SpeechPlayer() {
         <button
           onClick={handleTransportToggle}
           disabled={!ready || Boolean(nativeTtsError)}
-          className="relative flex size-[76px] items-center justify-center rounded-full bg-accent text-ink shadow-[0_0_0_6px_oklch(0.74_0.11_165/0.12),0_0_40px_var(--color-accent-glow)] transition-[background-color,opacity,transform] duration-200 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-accent-dim active:scale-[0.96] disabled:opacity-40 disabled:active:scale-100 motion-reduce:transition-none"
+          className="relative flex size-[76px] items-center justify-center rounded-full bg-accent text-ink transition-[background-color,opacity,transform] duration-200 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-accent-dim active:scale-[0.96] disabled:opacity-40 disabled:active:scale-100 motion-reduce:transition-none"
           aria-label={isPlaying ? "Tạm dừng" : "Phát"}
           title={isPlaying ? "Tạm dừng" : "Phát"}
         >
@@ -576,7 +569,7 @@ export function SpeechPlayer() {
       {/* Chip panels */}
       {openPanel === "speed" && (
         <Sheet open title="Tốc độ và tông" onClose={() => setOpenPanel(null)}>
-          <p className="font-mono text-[10px] tracking-widest uppercase text-text-faint mb-2">
+          <p className="text-xs text-text-faint mb-2">
             Tốc độ phát ·{" "}
             <span className="text-accent">
               {rate.toFixed(2).replace(/\.?0+$/, "")}×
@@ -592,8 +585,8 @@ export function SpeechPlayer() {
                 }}
                 className={`flex min-h-11 items-center justify-center rounded-lg border text-xs font-medium transition-[color,background-color,border-color,transform] active:scale-[0.96] touch-manipulation ${
                   Math.abs(rate - s) < 0.001
-                    ? "bg-accent border-accent text-ink"
-                    : "border-hairline text-text-mute hover:border-accent/40 hover:text-accent"
+                    ? "bg-text border-text text-ink"
+                    : "border-hairline text-text-mute hover:border-field hover:text-text"
                 }`}
               >
                 {s.toFixed(2).replace(/\.?0+$/, "")}×
@@ -603,7 +596,7 @@ export function SpeechPlayer() {
           {/* Device voices only — backend (edge-tts) audio has no pitch control. */}
           {(voice.startsWith("native:") || voice.startsWith("browser:")) && (
             <div className="pt-2 border-t border-hairline-soft">
-              <p className="font-mono text-[10px] tracking-widest uppercase text-text-faint mb-2">
+              <p className="text-xs text-text-faint mb-2">
                 Tông ·{" "}
                 <span className="text-accent">
                   {pitch.toFixed(2).replace(/\.?0+$/, "")}×
@@ -630,7 +623,7 @@ export function SpeechPlayer() {
 
       {openPanel === "voice" && (
         <Sheet open title="Giọng đọc" onClose={() => setOpenPanel(null)}>
-          <p className="font-mono text-[10px] tracking-widest uppercase text-text-faint mb-2">
+          <p className="text-xs text-text-faint mb-2">
             Giọng đọc
           </p>
           <div className="flex gap-1.5 flex-wrap">
@@ -641,8 +634,8 @@ export function SpeechPlayer() {
                   onClick={() => handleVoiceChange(opt.value)}
                   className={`min-h-11 rounded-lg border px-3 py-1.5 text-xs font-medium transition-[color,background-color,border-color,transform] active:scale-[0.96] ${
                     voice === opt.value
-                      ? "bg-accent border-accent text-ink"
-                      : "border-hairline text-text-mute hover:border-accent/40 hover:text-accent"
+                      ? "bg-text border-text text-ink"
+                      : "border-hairline text-text-mute hover:border-field hover:text-text"
                   }`}
                 >
                   {opt.label}
@@ -658,8 +651,8 @@ export function SpeechPlayer() {
                     (opt.value === "native:vi-VN-default" &&
                       voice.startsWith("native:") &&
                       !nativeVoiceOpt)
-                      ? "bg-accent border-accent text-ink"
-                      : "border-hairline text-text-mute hover:border-accent/40 hover:text-accent"
+                      ? "bg-text border-text text-ink"
+                      : "border-hairline text-text-mute hover:border-field hover:text-text"
                   }`}
                 >
                   {opt.label}
@@ -668,7 +661,7 @@ export function SpeechPlayer() {
           </div>
           {!isNative && browserVoices.length > 0 && (
             <>
-              <p className="font-mono text-[10px] tracking-widest uppercase text-text-faint mt-3 mb-2">
+              <p className="text-xs text-text-faint mt-3 mb-2">
                 Giọng thiết bị · không dùng máy chủ
               </p>
               <div className="flex gap-1.5 flex-wrap">
@@ -678,8 +671,8 @@ export function SpeechPlayer() {
                     onClick={() => handleVoiceChange(opt.value)}
                     className={`min-h-11 rounded-lg border px-3 py-1.5 text-xs font-medium transition-[color,background-color,border-color,transform] active:scale-[0.96] ${
                       voice === opt.value
-                        ? "bg-accent border-accent text-ink"
-                        : "border-hairline text-text-mute hover:border-accent/40 hover:text-accent"
+                        ? "bg-text border-text text-ink"
+                        : "border-hairline text-text-mute hover:border-field hover:text-text"
                     }`}
                   >
                     {opt.label}
@@ -706,7 +699,7 @@ export function SpeechPlayer() {
 
       {openPanel === "sleep" && (
         <Sheet open title="Hẹn giờ tắt" onClose={() => setOpenPanel(null)}>
-          <p className="font-mono text-[10px] tracking-widest uppercase text-text-faint mb-2">
+          <p className="text-xs text-text-faint mb-2">
             Hẹn giờ tắt
           </p>
           {supportsChapterEndSleep && (
@@ -716,7 +709,7 @@ export function SpeechPlayer() {
                 setOpenPanel(null);
                 setCustomMinutes("");
               }}
-              className="mb-2 min-h-11 w-full rounded-lg border border-hairline py-2 text-xs font-medium text-text-mute transition-[color,border-color,transform] hover:border-accent/40 hover:text-accent active:scale-[0.96] touch-manipulation"
+              className="mb-2 min-h-11 w-full rounded-lg border border-hairline py-2 text-xs font-medium text-text-mute transition-[color,border-color,transform] hover:border-field hover:text-text active:scale-[0.96] touch-manipulation"
             >
               Khi hết chương này
             </button>
@@ -726,7 +719,7 @@ export function SpeechPlayer() {
               <button
                 key={mins}
                 onClick={() => handleSetTimer(mins)}
-                className="min-h-11 rounded-lg border border-hairline py-1.5 text-xs font-medium text-text-mute transition-[color,border-color,transform] hover:border-accent/40 hover:text-accent active:scale-[0.96]"
+                className="min-h-11 rounded-lg border border-hairline py-1.5 text-xs font-medium text-text-mute transition-[color,border-color,transform] hover:border-field hover:text-text active:scale-[0.96]"
               >
                 {mins < 60 ? `${mins}p` : "1g"}
               </button>
@@ -768,7 +761,7 @@ export function SpeechPlayer() {
             <button
               type="button"
               onClick={() => setShowNotificationPermission(false)}
-              className="min-h-11 flex-1 rounded-xl border border-hairline px-4 text-sm font-semibold text-text-mute transition-[background-color,transform] hover:bg-raised active:scale-[0.96]"
+              className="min-h-11 flex-1 rounded-xl border border-hairline px-4 text-sm font-medium text-text-mute transition-[background-color,transform] hover:bg-raised active:scale-[0.96]"
             >
               Để sau
             </button>
@@ -780,7 +773,7 @@ export function SpeechPlayer() {
                 setShowNotificationPermission(false);
                 toggle();
               }}
-              className="min-h-11 flex-1 rounded-xl bg-accent px-4 text-sm font-semibold text-ink transition-[background-color,transform] hover:bg-accent-dim active:scale-[0.96]"
+              className="min-h-11 flex-1 rounded-xl bg-accent px-4 text-sm font-medium text-ink transition-[background-color,transform] hover:bg-accent-dim active:scale-[0.96]"
             >
               Tiếp tục
             </button>
@@ -811,18 +804,18 @@ function Chip({ label, sub, mono, active, onClick }: ChipProps) {
       onClick={onClick}
       className={`flex min-h-11 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-lg border px-1 py-2 transition-[color,background-color,border-color,transform] active:scale-[0.96] ${
         active
-          ? "bg-accent/15 border-accent/40"
-          : "bg-raised border-hairline hover:border-accent/30"
+          ? "bg-raised-hi border-field"
+          : "bg-raised border-hairline hover:border-field"
       }`}
     >
       <span
-        className={`text-[13px] font-semibold text-text ${
+        className={`text-[13px] font-medium text-text ${
           mono ? "font-mono tabular-nums" : "font-sans"
         }`}
       >
         {label}
       </span>
-      <span className="font-mono text-[9px] tracking-widest uppercase text-text-mute">
+      <span className="text-xs text-text-mute">
         {sub}
       </span>
     </button>

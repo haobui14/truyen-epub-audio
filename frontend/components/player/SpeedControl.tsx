@@ -33,7 +33,7 @@ export function SliderControl({
           background: `linear-gradient(to right, var(--color-accent) ${pct}%, var(--color-raised-hi) ${pct}%)`,
         }}
       />
-      <span className="font-mono text-[11px] tabular-nums text-text-dim w-10 text-right shrink-0">
+      <span className="font-mono text-xs tabular-nums text-text-dim w-10 text-right shrink-0">
         {value.toFixed(2).replace(/\.?0+$/, "")}
         {label}
       </span>

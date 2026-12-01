@@ -12,10 +12,11 @@ const STATUS_LABEL: Record<AdminUser["approval_status"], string> = {
   rejected: "Từ chối",
 };
 
-const STATUS_CLASS: Record<AdminUser["approval_status"], string> = {
-  pending: "bg-gold/15 dark:bg-gold/30 text-gold",
-  approved: "bg-accent/15 dark:bg-accent/30 text-accent",
-  rejected: "bg-vermillion/15 dark:bg-vermillion/30 text-vermillion",
+// One tag recipe (neutral chip); the dot carries the state.
+const STATUS_DOT: Record<AdminUser["approval_status"], string> = {
+  pending: "bg-gold",
+  approved: "bg-accent",
+  rejected: "bg-vermillion",
 };
 
 function formatDate(value: string | null): string {
@@ -46,8 +47,9 @@ function UserRow({
       </div>
 
       <span
-        className={`text-[11px] font-medium px-2 py-1 rounded-full ${STATUS_CLASS[user.approval_status]}`}
+        className="inline-flex items-center gap-1.5 rounded-sm bg-raised-hi px-2 py-0.5 text-xs font-medium text-text-dim"
       >
+        <span aria-hidden="true" className={`size-1.5 rounded-full ${STATUS_DOT[user.approval_status]}`} />
         {STATUS_LABEL[user.approval_status]}
       </span>
 
@@ -57,7 +59,7 @@ function UserRow({
             type="button"
             disabled={busy}
             onClick={() => onDecide("approved")}
-            className="flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-accent dark:text-accent border border-accent/40 dark:border-accent/40 rounded-lg hover:bg-accent/15 dark:hover:bg-accent/30 disabled:opacity-60 transition-colors"
+            className="flex min-h-11 items-center gap-2 px-4 text-sm font-medium text-accent border border-accent/40 rounded-lg hover:bg-accent/15 dark:hover:bg-accent/30 disabled:opacity-60 transition-colors"
           >
             {busy && <Spinner className="w-3 h-3" />}
             Duyệt
@@ -68,7 +70,7 @@ function UserRow({
             type="button"
             disabled={busy}
             onClick={() => onDecide("rejected")}
-            className="px-3 py-1.5 text-xs font-medium text-vermillion dark:text-vermillion border border-vermillion/40 dark:border-vermillion/40 rounded-lg hover:bg-vermillion/10 dark:hover:bg-vermillion/30 disabled:opacity-60 transition-colors"
+            className="min-h-11 px-4 text-sm font-medium text-vermillion border border-vermillion/40 rounded-lg hover:bg-vermillion/10 dark:hover:bg-vermillion/30 disabled:opacity-60 transition-colors"
           >
             {user.approval_status === "pending" ? "Từ chối" : "Thu hồi"}
           </button>
@@ -133,7 +135,7 @@ export default function UsersClient() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-6 space-y-6">
       <div>
-        <h1 className="text-xl font-bold text-text dark:text-text">
+        <h1 className="text-xl font-medium text-text dark:text-text">
           Người dùng
         </h1>
         <p className="text-sm text-text-mute dark:text-text-mute mt-1">
@@ -157,7 +159,7 @@ export default function UsersClient() {
       {users && (
         <>
           <section className="space-y-3">
-            <h2 className="text-sm font-semibold text-text dark:text-text">
+            <h2 className="text-sm font-medium text-text dark:text-text">
               Chờ duyệt {pending.length > 0 && `(${pending.length})`}
             </h2>
             {pending.length === 0 ? (
@@ -181,7 +183,7 @@ export default function UsersClient() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-sm font-semibold text-text dark:text-text">
+            <h2 className="text-sm font-medium text-text dark:text-text">
               Tất cả tài khoản ({decided.length})
             </h2>
             <div className="space-y-2">
@@ -201,7 +203,7 @@ export default function UsersClient() {
       )}
 
       {toastMsg && (
-        <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-ink dark:bg-surface text-sm text-text dark:text-text border border-hairline-soft dark:border-hairline shadow-lg">
+        <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-ink dark:bg-surface text-sm text-text dark:text-text border border-hairline-soft dark:border-hairline">
           {toastMsg}
         </div>
       )}

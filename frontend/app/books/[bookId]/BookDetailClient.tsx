@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useMemo, useRef } from "react";
+import { useState, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useSearchParams, useParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
@@ -37,6 +37,12 @@ import {
   utf8Bytes,
   type OfflineBookState,
 } from "@/lib/offlineRepository";
+
+/** Re-read localStorage-backed values when another tab changes them. */
+function subscribeToStorage(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  return () => window.removeEventListener("storage", onChange);
+}
 
 export default function BookDetailPage() {
   const params = useParams();
@@ -189,9 +195,15 @@ export default function BookDetailPage() {
     enabled: !!book,
   });
 
-  const lastListenChapterId = useMemo(
+  // Read through useSyncExternalStore, not useMemo: this page is
+  // server-rendered too, where `localStorage` does not exist (the old useMemo
+  // threw "localStorage is not defined" and React fell back to client
+  // rendering). The server snapshot is null, so hydration matches, and the
+  // stored chapter appears on the client right after.
+  const lastListenChapterId = useSyncExternalStore(
+    subscribeToStorage,
     () => localStorage.getItem(`listen-chapter:${bookId}`),
-    [bookId],
+    () => null,
   );
 
   // The native service knows the TRUE last listening position — including
@@ -558,11 +570,11 @@ export default function BookDetailPage() {
         <ConnectivityStatus cached={usingCachedBook || usingCachedChapters} />
       </div>
       {/* Breadcrumb */}
-      <nav className="flex items-center justify-between mb-6">
-        <div className="flex items-center gap-2 font-mono text-[10px] tracking-widest uppercase text-text-mute min-w-0">
+      <nav aria-label="Đường dẫn" className="flex items-center justify-between mb-4">
+        <div className="flex items-center gap-1.5 text-sm text-text-mute min-w-0">
           <Link
             href="/"
-            className="hover:text-accent transition-colors shrink-0"
+            className="-ml-1 inline-flex min-h-11 shrink-0 items-center rounded-lg px-1 transition-colors hover:text-text"
           >
             Thư viện
           </Link>
@@ -579,14 +591,14 @@ export default function BookDetailPage() {
               d="M9 5l7 7-7 7"
             />
           </svg>
-          <span className="text-text font-medium truncate max-w-xs normal-case tracking-normal">
+          <span aria-current="page" className="text-text-dim truncate max-w-xs">
             {book.title}
           </span>
         </div>
         {admin && (
           <Link
             href={`/admin/edit-book?id=${bookId}`}
-            className="shrink-0 ml-3 inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[10px] tracking-widest uppercase text-vermillion border border-vermillion/40 rounded-sm hover:bg-vermillion/10 transition-colors"
+            className="shrink-0 ml-3 inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-hairline bg-raised px-3 text-sm font-medium text-text-dim transition-colors hover:border-field hover:bg-raised-hi hover:text-text"
           >
             <svg
               className="w-3.5 h-3.5"
@@ -607,9 +619,9 @@ export default function BookDetailPage() {
       </nav>
 
       {/* Book header card */}
-      <div className="bg-surface rounded-lg ring-1 ring-hairline shadow-[0_20px_50px_rgba(0,0,0,0.45)] overflow-hidden mb-6">
+      <div className="bg-surface rounded-lg ring-1 ring-hairline overflow-hidden mb-6">
         <div className="flex gap-5 sm:gap-6 p-5 sm:p-6">
-          <div className="w-28 sm:w-32 h-40 sm:h-44 rounded-md overflow-hidden bg-raised ring-1 ring-hairline-soft shrink-0 shadow-[0_8px_22px_rgba(0,0,0,0.5)]">
+          <div className="image-outline w-28 sm:w-32 h-40 sm:h-44 rounded-md overflow-hidden bg-raised shrink-0">
             {coverSrc ?? book.cover_url ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -646,20 +658,20 @@ export default function BookDetailPage() {
           </div>
           <div className="flex-1 min-w-0 flex flex-col">
             <div className="flex-1">
-              <h1 className="font-display text-2xl sm:text-3xl text-text mb-1.5 leading-tight">
+              <h1 className="font-display text-2xl sm:text-3xl text-text mb-1.5 leading-snug">
                 {book.title}
               </h1>
               {book.author && (
-                <p className="font-display italic text-sm text-text-mute mb-3">
+                <p className="text-sm text-text-mute mb-3">
                   {book.author}
                 </p>
               )}
               {book.description && (
-                <p className="text-sm text-text-mute mb-3 leading-relaxed line-clamp-3">
+                <p className="max-w-[62ch] text-base text-text-dim mb-3 leading-relaxed line-clamp-3">
                   {book.description}
                 </p>
               )}
-              <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-widest uppercase text-text-faint mb-3">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-text-mute mb-3">
                 {book.total_chapters > 0 && (
                   <span className="flex items-center gap-1">
                     <svg
@@ -692,7 +704,7 @@ export default function BookDetailPage() {
 
         {/* Action buttons */}
         {isParsing ? (
-          <div role="status" className="flex items-center gap-3 mx-5 sm:mx-6 mb-5 sm:mb-6 px-4 py-3.5 rounded-md bg-gold/10 border border-gold/30">
+          <div role="status" className="flex items-center gap-3 mx-5 sm:mx-6 mb-5 sm:mb-6 px-4 py-3.5 rounded-lg bg-gold/10 border border-gold/30">
             <Spinner className="w-5 h-5 text-gold shrink-0" />
             <div>
               <p className="text-sm font-medium text-gold">
@@ -731,7 +743,7 @@ export default function BookDetailPage() {
                     ? `/listen?id=${bookId}&chapter=${listenResumeId}`
                     : "#"
                 }
-                className="min-h-11 flex items-center gap-3 px-4 py-3.5 rounded-md bg-accent hover:bg-accent-dim active:scale-[0.96] transition-[transform,background-color,box-shadow] text-ink group shadow-[0_0_24px_var(--color-accent-glow)]"
+                className="min-h-11 flex items-center gap-3 px-4 py-3.5 rounded-lg bg-accent hover:bg-accent-dim active:scale-[0.98] transition-[transform,background-color] text-ink group motion-reduce:transition-none motion-reduce:active:scale-100"
               >
                 <div className="w-10 h-10 rounded-full bg-ink/15 flex items-center justify-center shrink-0 group-hover:bg-ink/25 transition-colors">
                   <svg
@@ -743,10 +755,10 @@ export default function BookDetailPage() {
                   </svg>
                 </div>
                 <div className="min-w-0">
-                  <p className="font-semibold text-sm">
+                  <p className="font-medium text-sm">
                     {hasProgress ? "Nghe tiếp" : "Nghe ngay"}
                   </p>
-                  <p className="font-mono text-[10px] tracking-widest uppercase text-ink/70 mt-0.5">
+                  <p className="text-xs text-ink/80 mt-0.5">
                     {hasProgress ? "Tiếp tục từ chỗ dừng" : "TTS trực tiếp"}
                   </p>
                 </div>
@@ -757,7 +769,7 @@ export default function BookDetailPage() {
                     ? `/read?id=${bookId}&chapter=${readResumeId}`
                     : "#"
                 }
-                className="min-h-11 flex items-center gap-3 px-4 py-3.5 rounded-md bg-raised hover:bg-raised-hi active:scale-[0.96] transition-[transform,background-color,box-shadow] text-text-dim group ring-1 ring-hairline"
+                className="min-h-11 flex items-center gap-3 px-4 py-3.5 rounded-lg border border-hairline bg-raised hover:border-field hover:bg-raised-hi active:scale-[0.98] transition-[transform,background-color,border-color] text-text-dim group motion-reduce:transition-none motion-reduce:active:scale-100"
               >
                 <div className="w-10 h-10 rounded-full bg-raised-hi flex items-center justify-center shrink-0 group-hover:bg-hairline transition-colors">
                   <svg
@@ -775,10 +787,10 @@ export default function BookDetailPage() {
                   </svg>
                 </div>
                 <div className="min-w-0">
-                  <p className="font-semibold text-sm text-text">
+                  <p className="font-medium text-sm text-text">
                     {hasProgress ? "Đọc tiếp" : "Đọc truyện"}
                   </p>
-                  <p className="font-mono text-[10px] tracking-widest uppercase text-text-faint mt-0.5">
+                  <p className="text-xs text-text-mute mt-0.5">
                     {hasProgress ? "Tiếp tục từ chỗ dừng" : "Đọc văn bản"}
                   </p>
                 </div>
@@ -801,7 +813,7 @@ export default function BookDetailPage() {
                       ? "border-accent/40 text-accent bg-accent/10"
                       : offlineState?.status === "partial" || offlineState?.status === "error"
                         ? "border-gold/40 text-gold bg-gold/10 hover:bg-gold/15"
-                      : "border-hairline text-text-mute hover:border-accent/40 hover:text-accent hover:bg-accent/10"
+                      : "border-hairline bg-raised text-text-dim hover:border-field hover:bg-raised-hi hover:text-text"
                 }`}
               >
                 {offlineState?.status === "downloading" ? (
@@ -866,7 +878,7 @@ export default function BookDetailPage() {
                 disabled={epubState === "working"}
                 className={`flex min-h-11 items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium transition-[color,background-color,border-color,opacity,transform] active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100 ${
                   epubState === "idle"
-                    ? "border-hairline text-text-mute hover:border-accent/40 hover:text-accent hover:bg-accent/10"
+                    ? "border-hairline bg-raised text-text-dim hover:border-field hover:bg-raised-hi hover:text-text"
                     : "border-accent/40 text-accent bg-accent/10"
                 }`}
               >
@@ -937,7 +949,7 @@ export default function BookDetailPage() {
                   <button
                     type="button"
                     onClick={handleCancelDownload}
-                    className="min-h-11 rounded-lg px-2 font-semibold underline underline-offset-2 active:scale-[0.96]"
+                    className="min-h-11 rounded-lg px-2 font-medium underline underline-offset-2 active:scale-[0.96]"
                   >
                     Dừng
                   </button>
@@ -945,7 +957,7 @@ export default function BookDetailPage() {
                   <button
                     type="button"
                     onClick={handleRemoveOfflineBook}
-                    className="min-h-11 rounded-lg px-2 font-semibold text-vermillion underline underline-offset-2 active:scale-[0.96]"
+                    className="min-h-11 rounded-lg px-2 font-medium text-vermillion underline underline-offset-2 active:scale-[0.96]"
                   >
                     Xóa bản tải
                   </button>
@@ -970,17 +982,18 @@ export default function BookDetailPage() {
       {/* Chapter list */}
       <div>
         <div className="flex items-center justify-between mb-3">
-          <h2 className="font-display text-xl text-text">Danh sách chương</h2>
+          <h2 className="font-display text-xl sm:text-2xl text-text">Danh sách chương</h2>
           <div className="flex items-center gap-2">
             {chaptersData && (
-              <span className="rounded-sm border border-hairline-soft bg-raised px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-text-mute">
+              // On a phone the count already sits in the book header above.
+              <span className="hidden sm:inline whitespace-nowrap text-sm text-text-mute tabular-nums">
                 {chaptersData.total} chương
               </span>
             )}
             <button
               type="button"
               onClick={() => setChapterPickerOpen(true)}
-              className="inline-flex min-h-11 items-center rounded-xl border border-hairline px-3 text-xs font-semibold text-accent transition-[border-color,background-color,transform] hover:border-accent/40 hover:bg-accent/10 active:scale-[0.96]"
+              className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-lg border border-hairline bg-raised px-4 text-sm font-medium text-text transition-[border-color,background-color,transform] hover:border-field hover:bg-raised-hi active:scale-[0.96] motion-reduce:active:scale-100"
             >
               Tìm chương
             </button>

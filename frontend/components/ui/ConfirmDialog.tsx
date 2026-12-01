@@ -53,17 +53,17 @@ export function ConfirmDialog({
       }}
       aria-labelledby={`${id}-title`}
       aria-describedby={`${id}-message`}
-      className="fixed inset-0 z-50 bg-transparent backdrop:bg-black/50 backdrop:backdrop-blur-sm"
+      className="fixed inset-0 z-50 bg-transparent backdrop:bg-ink/75"
     >
       <div className="fixed inset-0 flex items-center justify-center p-4">
         <div
-          className="bg-surface dark:bg-raised rounded-2xl shadow-2xl border border-hairline-soft dark:border-hairline w-full max-w-sm animate-in"
+          className="bg-surface dark:bg-raised rounded-2xl border border-hairline-soft dark:border-hairline w-full max-w-sm animate-in"
           onClick={(e) => e.stopPropagation()}
         >
           <div className="p-5">
             <div className="flex items-start gap-3">
               {variant === "danger" && (
-                <div className="w-10 h-10 rounded-full bg-vermillion/15 dark:bg-vermillion/50 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-full bg-vermillion/15 flex items-center justify-center shrink-0">
                   <svg
                     className="w-5 h-5 text-vermillion dark:text-vermillion"
                     fill="none"
@@ -80,7 +80,7 @@ export function ConfirmDialog({
                 </div>
               )}
               <div className="flex-1 min-w-0">
-                <h3 id={`${id}-title`} className="text-base font-semibold text-text dark:text-text">
+                <h3 id={`${id}-title`} className="text-base font-medium text-text dark:text-text">
                   {title}
                 </h3>
                 <p id={`${id}-message`} className="text-sm text-text-mute dark:text-text-mute mt-1">

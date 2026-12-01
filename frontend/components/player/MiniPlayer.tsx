@@ -51,8 +51,8 @@ export function MiniPlayer() {
         if ((event.target as HTMLElement).closest("a, button")) return;
         router.push(listenUrl);
       }}
-      className={`fixed left-0 right-0 z-50 cursor-pointer bg-raised/95 backdrop-blur-lg border-t border-hairline ${
-        reading ? "shadow-none" : "shadow-[0_-12px_32px_rgba(0,0,0,0.45)]"
+      className={`fixed left-0 right-0 z-50 cursor-pointer bg-raised/95 border-t border-hairline ${
+        reading ? "" : ""
       }`}
       style={{
         bottom: reading
@@ -63,7 +63,7 @@ export function MiniPlayer() {
       <div className="h-[2px] bg-hairline-soft">
         <div
           className={`h-full bg-accent transition-[width] duration-300 ${
-            reading ? "" : "shadow-[0_0_10px_var(--color-accent-glow)]"
+            reading ? "" : ""
           }`}
           style={{ width: `${progressPct}%` }}
         />
@@ -100,13 +100,13 @@ export function MiniPlayer() {
 
         <Link
           href={listenUrl}
-          className="min-w-0 flex-1 flex items-center gap-2"
+          className="min-w-0 flex-1 flex min-h-11 items-center gap-2"
         >
           <div className="min-w-0 flex-1">
-            <p className="font-mono text-[10px] tracking-widest uppercase text-text-faint truncate leading-tight">
+            <p className="text-xs text-text-mute truncate leading-snug">
               {bookTitle}
             </p>
-            <p className="text-sm font-medium text-text truncate leading-tight">
+            <p className="text-sm font-medium text-text truncate leading-snug">
               {displayTitle}
             </p>
           </div>
@@ -134,7 +134,7 @@ export function MiniPlayer() {
           onClick={toggle}
           label={displayPlaying ? "Tạm dừng" : "Phát"}
           tone="accent"
-          className="relative shadow-[0_0_18px_var(--color-accent-glow)]"
+          className="relative"
         >
           {isBuffering ? (
             <Spinner className="w-4 h-4" />

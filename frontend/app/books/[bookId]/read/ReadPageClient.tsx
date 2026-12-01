@@ -86,7 +86,7 @@ const READER_THEMES: ReaderTheme[] = [
   { name: "auto", bg: "#ffffff", text: "#1f2937", label: "Tự động" },
   { name: "light", bg: "#ffffff", text: "#1f2937", label: "Sáng" },
   { name: "sepia", bg: "#f5f0e8", text: "#5c4b37", label: "Sepia" },
-  { name: "dark", bg: "#1a1a2e", text: "#e0e0e0", label: "Tối" },
+  { name: "dark", bg: "#121110", text: "#e4dfd4", label: "Tối" },
   { name: "neon", bg: "#040714", text: "#22b80a", label: "Neon" },
   { name: "warm", bg: "#2d1b00", text: "#f5c882", label: "Ấm" },
   { name: "gray", bg: "#2a2a2a", text: "#cccccc", label: "Xám" },
@@ -94,8 +94,8 @@ const READER_THEMES: ReaderTheme[] = [
 
 // Theme used when "auto" matches a dark system preference.
 const AUTO_DARK: Pick<ReaderTheme, "bg" | "text"> = {
-  bg: "#1a1a2e",
-  text: "#e0e0e0",
+  bg: "#121110",
+  text: "#e4dfd4",
 };
 const AUTO_LIGHT: Pick<ReaderTheme, "bg" | "text"> = {
   bg: "#ffffff",
@@ -833,7 +833,7 @@ export default function ReadPage() {
   if (bookError || chaptersError) {
     return (
       <div className="mx-auto flex max-w-md flex-col items-center py-24 text-center text-text-mute">
-        <h1 className="text-balance font-display text-xl font-semibold text-text">
+        <h1 className="text-balance font-display text-xl font-medium text-text">
           Không thể mở trình đọc
         </h1>
         <p className="mt-2 text-pretty text-sm">
@@ -849,7 +849,7 @@ export default function ReadPage() {
           </ActionButton>
           <Link
             href={`/book?id=${bookId}`}
-            className="inline-flex min-h-11 items-center rounded-xl px-4 text-sm font-semibold text-accent transition-[background-color,transform] hover:bg-accent/10 active:scale-[0.96] motion-reduce:transition-none"
+            className="inline-flex min-h-11 items-center rounded-xl px-4 text-sm font-medium text-accent transition-[background-color,transform] hover:bg-accent/10 active:scale-[0.96] motion-reduce:transition-none"
           >
             Quay lại
           </Link>
@@ -979,7 +979,7 @@ export default function ReadPage() {
           </svg>
         </Link>
         <p
-          className="truncate text-center font-mono text-[10px] uppercase tracking-[0.18em]"
+          className="truncate text-center text-xs"
           style={{ color: effectiveTheme.text, opacity: 0.7 }}
         >
           Chương {currentChapter.chapter_index + 1} ·{" "}
@@ -1052,10 +1052,10 @@ export default function ReadPage() {
       >
         <div className="space-y-5">
           <div
-            className="rounded-2xl p-4 shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_8px_24px_-16px_rgba(0,0,0,0.7)]"
+            className="rounded-2xl p-4"
             style={{ backgroundColor: effectiveTheme.bg, color: effectiveTheme.text }}
           >
-            <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.16em] opacity-60">
+            <p className="mb-1 text-xs font-medium opacity-60">
               Xem trước
             </p>
             <p style={{ fontFamily, fontSize, lineHeight }} lang="vi">
@@ -1064,7 +1064,7 @@ export default function ReadPage() {
           </div>
 
           <fieldset>
-            <legend className="mb-2 text-sm font-semibold text-text-dim">Cỡ chữ</legend>
+            <legend className="mb-2 text-sm font-medium text-text-dim">Cỡ chữ</legend>
             <div className="grid grid-cols-6 gap-1.5">
               {FONT_SIZES.map((size) => (
                 <button
@@ -1073,8 +1073,8 @@ export default function ReadPage() {
                   onClick={() => handleFontSize(size)}
                   className={`min-h-11 rounded-lg text-xs font-medium transition-[color,background-color,transform] active:scale-[0.96] ${
                     fontSize === size
-                      ? "bg-accent text-ink"
-                      : "bg-raised text-text-dim hover:bg-raised-hi"
+                      ? "bg-text text-ink"
+                      : "bg-raised text-text-dim hover:bg-raised-hi hover:text-text"
                   }`}
                   aria-pressed={fontSize === size}
                   aria-label={`Cỡ chữ ${size} pixel`}
@@ -1086,7 +1086,7 @@ export default function ReadPage() {
           </fieldset>
 
           <fieldset>
-            <legend className="mb-2 text-sm font-semibold text-text-dim">Phông chữ</legend>
+            <legend className="mb-2 text-sm font-medium text-text-dim">Phông chữ</legend>
             <div className="flex flex-wrap gap-1.5">
               {FONT_FAMILIES.map((ff) => (
                 <button
@@ -1095,8 +1095,8 @@ export default function ReadPage() {
                   onClick={() => handleFontFamily(ff.value)}
                   className={`min-h-11 rounded-lg px-3 text-xs font-medium transition-[color,background-color,transform] active:scale-[0.96] ${
                     fontFamily === ff.value
-                      ? "bg-accent text-ink"
-                      : "bg-raised text-text-dim hover:bg-raised-hi"
+                      ? "bg-text text-ink"
+                      : "bg-raised text-text-dim hover:bg-raised-hi hover:text-text"
                   }`}
                   style={{ fontFamily: ff.value }}
                   aria-pressed={fontFamily === ff.value}
@@ -1108,7 +1108,7 @@ export default function ReadPage() {
           </fieldset>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <label className="block text-sm font-semibold text-text-dim">
+            <label className="block text-sm font-medium text-text-dim">
               Giãn dòng <span className="font-mono text-xs tabular-nums text-text-faint">{lineHeight.toFixed(1)}</span>
               <input
                 aria-label="Giãn dòng"
@@ -1124,7 +1124,7 @@ export default function ReadPage() {
                 }
               />
             </label>
-            <label className="block text-sm font-semibold text-text-dim">
+            <label className="block text-sm font-medium text-text-dim">
               Độ dài dòng <span className="font-mono text-xs tabular-nums text-text-faint">{contentWidth} ký tự</span>
               <input
                 aria-label="Độ dài dòng"
@@ -1145,7 +1145,7 @@ export default function ReadPage() {
           </div>
 
           <fieldset>
-            <legend className="mb-2 text-sm font-semibold text-text-dim">Giao diện đọc</legend>
+            <legend className="mb-2 text-sm font-medium text-text-dim">Giao diện đọc</legend>
             <div className="grid grid-cols-4 gap-2 sm:grid-cols-7">
               {READER_THEMES.map((preset) => {
                 const swatch =
@@ -1161,18 +1161,18 @@ export default function ReadPage() {
                     onClick={() => handleTheme(preset)}
                     className={`flex min-h-16 flex-col items-center justify-center gap-1 rounded-xl border p-2 transition-[border-color,background-color,transform] active:scale-[0.96] ${
                       theme.name === preset.name
-                        ? "border-accent bg-accent/10"
-                        : "border-hairline-soft hover:border-hairline"
+                        ? "border-text bg-raised-hi"
+                        : "border-hairline-soft hover:border-field"
                     }`}
                     aria-pressed={theme.name === preset.name}
                   >
                     <span
-                      className="flex size-8 items-center justify-center rounded-lg text-xs font-bold shadow-inner"
+                      className="flex size-8 items-center justify-center rounded-lg text-xs font-medium"
                       style={{ backgroundColor: swatch.bg, color: swatch.text }}
                     >
                       Aa
                     </span>
-                    <span className="text-[10px] font-medium text-text-mute">{preset.label}</span>
+                    <span className="text-xs font-medium text-text-mute">{preset.label}</span>
                   </button>
                 );
               })}
@@ -1180,7 +1180,7 @@ export default function ReadPage() {
           </fieldset>
 
           <fieldset className="border-t border-hairline-soft pt-4">
-            <legend className="px-1 text-sm font-semibold text-text-dim">Màu tùy chọn</legend>
+            <legend className="px-1 text-sm font-medium text-text-dim">Màu tùy chọn</legend>
             <div className="mt-2 flex flex-wrap items-center gap-3">
               <label className="flex min-h-11 items-center gap-2 text-xs font-medium text-text-mute">
                 Màu chữ
@@ -1204,7 +1204,7 @@ export default function ReadPage() {
                 className="ml-auto flex min-h-11 items-center rounded-lg border border-hairline px-4"
                 style={{ backgroundColor: customBg, color: customText }}
               >
-                <span className="text-xs font-semibold">Xem trước · {customContrast.toFixed(1)}:1</span>
+                <span className="text-xs font-medium">Xem trước · {customContrast.toFixed(1)}:1</span>
               </div>
             </div>
             {customContrast < 4.5 && (
@@ -1215,7 +1215,7 @@ export default function ReadPage() {
                   onClick={() => {
                     updatePreferences(() => DEFAULT_READER_PREFERENCES, true);
                   }}
-                  className="min-h-11 rounded-lg px-2 font-semibold underline underline-offset-2"
+                  className="min-h-11 rounded-lg px-2 font-medium underline underline-offset-2"
                 >
                   Đặt lại
                 </button>
@@ -1245,7 +1245,7 @@ export default function ReadPage() {
       <div className="mx-auto w-full" style={{ maxWidth: `${contentWidth}ch` }}>
         <h1
           id="reader-chapter-title"
-          className="mb-6 text-balance text-lg font-semibold leading-snug sm:text-xl"
+          className="mb-6 text-balance text-lg font-medium leading-snug sm:text-xl"
           style={{ color: effectiveTheme.text }}
         >
           {currentChapter.title}
@@ -1294,7 +1294,7 @@ export default function ReadPage() {
             >
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 9v4m0 4h.01M10.3 3.7 2.6 17A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-3L13.7 3.7a2 2 0 0 0-3.4 0Z" />
             </svg>
-            <h2 className="mt-3 text-balance text-lg font-semibold">
+            <h2 className="mt-3 text-balance text-lg font-medium">
               Chưa tải được nội dung chương
             </h2>
             <p className="mt-1 text-pretty text-sm opacity-65">
@@ -1304,7 +1304,7 @@ export default function ReadPage() {
               type="button"
               onClick={() => void refetchChapterText()}
               disabled={isFetchingText}
-              className="mt-5 inline-flex min-h-11 items-center justify-center rounded-xl bg-accent px-5 text-sm font-semibold text-ink transition-[background-color,opacity,transform] hover:bg-accent-dim active:scale-[0.96] disabled:opacity-50 motion-reduce:transition-none"
+              className="mt-5 inline-flex min-h-11 items-center justify-center rounded-xl bg-accent px-5 text-sm font-medium text-ink transition-[background-color,opacity,transform] hover:bg-accent-dim active:scale-[0.96] disabled:opacity-50 motion-reduce:transition-none"
             >
               {isFetchingText ? "Đang thử lại…" : "Thử lại"}
             </button>
@@ -1348,7 +1348,7 @@ export default function ReadPage() {
         <nav aria-label="Điều hướng cuối chương" className="mt-10 pb-4">
           <div className="flex items-center gap-3" style={{ opacity: 0.55 }}>
             <span className="h-px flex-1 bg-current/30" />
-            <span className="font-mono text-[10px] uppercase tracking-[0.18em]">
+            <span className="text-xs">
               Hết chương {currentChapter.chapter_index + 1}
             </span>
             <span className="h-px flex-1 bg-current/30" />
@@ -1365,10 +1365,10 @@ export default function ReadPage() {
               }
               className="flex min-h-14 touch-manipulation flex-col items-start justify-center rounded-xl bg-current/5 px-4 text-left transition-[transform,background-color] duration-150 hover:bg-current/10 active:scale-[0.96] disabled:pointer-events-none disabled:opacity-25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none motion-reduce:active:scale-100"
             >
-              <span className="text-[11px] leading-none" style={{ opacity: 0.6 }}>
+              <span className="text-xs leading-none" style={{ opacity: 0.6 }}>
                 ‹ Chương trước
               </span>
-              <span className="mt-1 text-sm font-semibold tabular-nums">
+              <span className="mt-1 text-sm font-medium tabular-nums">
                 {prevChapter ? `Chương ${prevChapter.chapter_index + 1}` : "—"}
               </span>
             </button>
@@ -1381,10 +1381,10 @@ export default function ReadPage() {
                   ? `Sang chương sau, chương ${nextChapter.chapter_index + 1}`
                   : "Đây là chương mới nhất"
               }
-              className="flex min-h-14 touch-manipulation flex-col items-end justify-center rounded-xl bg-accent/15 px-4 text-right text-accent ring-1 ring-accent/30 transition-[transform,background-color] duration-150 hover:bg-accent/25 active:scale-[0.96] disabled:pointer-events-none disabled:opacity-25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none motion-reduce:active:scale-100"
+              className="flex min-h-14 touch-manipulation flex-col items-end justify-center rounded-xl bg-accent px-4 text-right text-ink transition-[transform,background-color] duration-150 hover:bg-accent-dim active:scale-[0.96] disabled:pointer-events-none disabled:opacity-25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none motion-reduce:active:scale-100"
             >
-              <span className="text-[11px] leading-none opacity-80">Chương sau ›</span>
-              <span className="mt-1 text-sm font-semibold tabular-nums">
+              <span className="text-xs leading-none opacity-80">Chương sau ›</span>
+              <span className="mt-1 text-sm font-medium tabular-nums">
                 {nextChapter ? `Chương ${nextChapter.chapter_index + 1}` : "—"}
               </span>
             </button>
@@ -1500,11 +1500,11 @@ export default function ReadPage() {
             className="flex min-h-11 min-w-0 flex-1 touch-manipulation flex-col items-center justify-center rounded-xl border border-current/15 px-3 transition-[transform,background-color] duration-150 hover:bg-current/5 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none motion-reduce:active:scale-100"
             aria-label="Danh sách chương"
           >
-            <span className="text-[11px] leading-none opacity-60 tabular-nums">
+            <span className="text-xs leading-none opacity-60 tabular-nums">
               {currentChapter.chapter_index + 1}
               {allChapters.length > 0 ? ` / ${allChapters.length}` : ""}
             </span>
-            <span className="text-sm leading-tight mt-0.5 truncate max-w-full">
+            <span className="text-sm leading-snug mt-0.5 truncate max-w-full">
               {currentChapter.title}
             </span>
           </button>
@@ -1607,7 +1607,7 @@ export default function ReadPage() {
                         }`}
                       >
                         <span
-                          className={`shrink-0 inline-flex items-center justify-center w-7 h-7 rounded-full text-[11px] font-semibold ${
+                          className={`shrink-0 inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-medium ${
                             isCurrent
                               ? "bg-accent text-ink"
                               : "bg-raised dark:bg-raised text-text-mute dark:text-text-mute"

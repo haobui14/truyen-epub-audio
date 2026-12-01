@@ -7,26 +7,23 @@ import { getUser, clearAuth, isAdmin as checkAdmin } from "@/lib/auth";
 import type { AuthUser } from "@/lib/auth";
 import { Sheet } from "./Sheet";
 
-/** Indicator pill that highlights the active tab */
+/** Icon slot of a tab. The active tab is marked by its colour and the
+ *  2px jade bar on the bar's top edge (see `activeBar`), not by a pill. */
 function Pill({
-  active,
   children,
 }: {
-  active: boolean;
+  active?: boolean;
   children: React.ReactNode;
 }) {
   return (
-    <span
-      className={`flex items-center justify-center w-12 h-7 rounded-full transition-colors ${
-        active
-          ? "bg-accent/15 ring-1 ring-accent/30 shadow-[0_0_18px_var(--color-accent-glow)]"
-          : ""
-      }`}
-    >
+    <span className="flex items-center justify-center w-12 h-7">
       {children}
     </span>
   );
 }
+
+const activeBar =
+  "before:absolute before:top-0 before:left-1/2 before:h-0.5 before:w-8 before:-translate-x-1/2 before:rounded-full before:bg-accent";
 
 export function BottomNav() {
   const pathname = usePathname();
@@ -54,16 +51,16 @@ export function BottomNav() {
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   const tabCls = (href: string) =>
-    `flex-1 flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-medium tracking-wide transition-colors ${
-      at(href) ? "text-accent" : "text-text-faint"
+    `relative flex-1 flex flex-col items-center justify-center gap-0.5 py-1 text-xs font-medium transition-colors ${
+      at(href) ? `text-accent ${activeBar}` : "text-text-mute hover:text-text"
     }`;
 
   const profileActive =
     pathname.startsWith("/login") ||
     pathname.startsWith("/profile") ||
     sheetOpen;
-  const btnCls = `flex-1 flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-medium tracking-wide transition-colors ${
-    profileActive ? "text-accent" : "text-text-faint"
+  const btnCls = `relative flex-1 flex flex-col items-center justify-center gap-0.5 py-1 text-xs font-medium transition-colors ${
+    profileActive ? `text-accent ${activeBar}` : "text-text-mute hover:text-text"
   }`;
 
   // The reader hides the tab bar: it has its own back button in the header and
@@ -75,12 +72,16 @@ export function BottomNav() {
   return (
     <>
       <nav
-        className="fixed bottom-0 left-0 right-0 z-30 bg-ink/95 backdrop-blur-xl border-t border-hairline-soft"
+        className="fixed bottom-0 left-0 right-0 z-30 bg-ink border-t border-hairline-soft"
         style={{ paddingBottom: "var(--sab)" }}
       >
         <div className="flex items-stretch h-14">
           {/* Library */}
-          <Link href="/" className={tabCls("/")}>
+          <Link
+            href="/"
+            className={tabCls("/")}
+            aria-current={at("/") ? "page" : undefined}
+          >
             <Pill active={at("/")}>
               <svg
                 className="w-5 h-5"
@@ -100,7 +101,11 @@ export function BottomNav() {
           </Link>
 
           {/* Search */}
-          <Link href="/search" className={tabCls("/search")}>
+          <Link
+            href="/search"
+            className={tabCls("/search")}
+            aria-current={at("/search") ? "page" : undefined}
+          >
             <Pill active={at("/search")}>
               <svg
                 className="w-5 h-5"
@@ -120,7 +125,11 @@ export function BottomNav() {
           </Link>
 
           {/* My Books */}
-          <Link href="/my-books" className={tabCls("/my-books")}>
+          <Link
+            href="/my-books"
+            className={tabCls("/my-books")}
+            aria-current={at("/my-books") ? "page" : undefined}
+          >
             <Pill active={at("/my-books")}>
               <svg
                 className="w-5 h-5"
@@ -147,7 +156,7 @@ export function BottomNav() {
             <Pill active={profileActive}>
               {user ? (
                 <span
-                  className={`w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold transition-colors ${
+                  className={`w-5 h-5 rounded-full flex items-center justify-center text-xs font-medium transition-colors ${
                     profileActive
                       ? "bg-accent text-ink"
                       : "bg-raised-hi text-text-dim"
@@ -188,15 +197,15 @@ export function BottomNav() {
 
             {/* User info header */}
             <div className="px-5 py-3 flex items-center gap-3 border-b border-hairline-soft">
-              <div className="w-11 h-11 rounded-full bg-accent text-ink flex items-center justify-center text-base font-semibold shrink-0 shadow-[0_0_18px_var(--color-accent-glow)]">
+              <div className="w-11 h-11 rounded-full bg-raised-hi text-text flex items-center justify-center text-base font-medium shrink-0">
                 {user.email.charAt(0).toUpperCase()}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold text-text truncate">
+                <p className="text-sm font-medium text-text truncate">
                   {user.email}
                 </p>
                 {admin && (
-                  <span className="font-mono text-[10px] tracking-widest uppercase text-vermillion">
+                  <span className="text-xs text-text-mute">
                     Admin
                   </span>
                 )}
@@ -210,9 +219,9 @@ export function BottomNav() {
                 onClick={closeSheet}
                 className="flex items-center gap-3.5 px-5 py-3 hover:bg-raised transition-colors"
               >
-                <span className="w-8 h-8 rounded-full bg-accent/15 ring-1 ring-accent/25 flex items-center justify-center shrink-0">
+                <span className="w-8 h-8 rounded-full bg-raised flex items-center justify-center shrink-0">
                   <svg
-                    className="w-4 h-4 text-accent"
+                    className="w-4 h-4 text-text-dim"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth={2}
@@ -226,7 +235,7 @@ export function BottomNav() {
                   </svg>
                 </span>
                 <div className="flex-1 min-w-0">
-                  <span className="text-sm font-medium text-text-dim">
+                  <span className="text-sm font-medium text-text">
                     Trang cá nhân
                   </span>
                   <p className="text-xs text-text-faint">
@@ -256,9 +265,9 @@ export function BottomNav() {
                     onClick={closeSheet}
                     className="flex items-center gap-3.5 px-5 py-3 hover:bg-raised transition-colors"
                   >
-                    <span className="w-8 h-8 rounded-full bg-accent/15 ring-1 ring-accent/25 flex items-center justify-center shrink-0">
+                    <span className="w-8 h-8 rounded-full bg-raised flex items-center justify-center shrink-0">
                       <svg
-                        className="w-4 h-4 text-accent"
+                        className="w-4 h-4 text-text-dim"
                         fill="none"
                         stroke="currentColor"
                         strokeWidth={2}
@@ -271,7 +280,7 @@ export function BottomNav() {
                         />
                       </svg>
                     </span>
-                    <span className="text-sm font-medium text-text-dim">
+                    <span className="text-sm font-medium text-text">
                       Tải lên truyện
                     </span>
                   </Link>
@@ -280,9 +289,9 @@ export function BottomNav() {
                     onClick={closeSheet}
                     className="flex items-center gap-3.5 px-5 py-3 hover:bg-raised transition-colors"
                   >
-                    <span className="w-8 h-8 rounded-full bg-vermillion/15 ring-1 ring-vermillion/30 flex items-center justify-center shrink-0">
+                    <span className="w-8 h-8 rounded-full bg-raised flex items-center justify-center shrink-0">
                       <svg
-                        className="w-4 h-4 text-vermillion"
+                        className="w-4 h-4 text-text-dim"
                         fill="none"
                         stroke="currentColor"
                         strokeWidth={2}
@@ -295,7 +304,7 @@ export function BottomNav() {
                         />
                       </svg>
                     </span>
-                    <span className="text-sm font-medium text-text-dim">
+                    <span className="text-sm font-medium text-text">
                       Quản lý truyện
                     </span>
                   </Link>
@@ -304,9 +313,9 @@ export function BottomNav() {
                     onClick={closeSheet}
                     className="flex items-center gap-3.5 px-5 py-3 hover:bg-raised transition-colors"
                   >
-                    <span className="w-8 h-8 rounded-full bg-gold/15 ring-1 ring-gold/30 flex items-center justify-center shrink-0">
+                    <span className="w-8 h-8 rounded-full bg-raised flex items-center justify-center shrink-0">
                       <svg
-                        className="w-4 h-4 text-gold"
+                        className="w-4 h-4 text-text-dim"
                         fill="none"
                         stroke="currentColor"
                         strokeWidth={2}
@@ -319,7 +328,7 @@ export function BottomNav() {
                         />
                       </svg>
                     </span>
-                    <span className="text-sm font-medium text-text-dim">
+                    <span className="text-sm font-medium text-text">
                       Người dùng
                     </span>
                   </Link>
@@ -334,7 +343,7 @@ export function BottomNav() {
                 }}
                 className="w-full flex items-center gap-3.5 px-5 py-3 hover:bg-vermillion/10 transition-colors"
               >
-                <span className="w-8 h-8 rounded-full bg-vermillion/15 ring-1 ring-vermillion/30 flex items-center justify-center shrink-0">
+                <span className="w-8 h-8 rounded-full bg-vermillion/15 flex items-center justify-center shrink-0">
                   <svg
                     className="w-4 h-4 text-vermillion"
                     fill="none"

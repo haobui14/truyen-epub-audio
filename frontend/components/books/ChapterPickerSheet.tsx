@@ -116,7 +116,7 @@ export function ChapterPickerSheet({
                     transform: `translateY(${item.start}px)`,
                   }}
                 >
-                  <span className="w-9 shrink-0 text-right font-mono text-[10px] tabular-nums text-text-faint">
+                  <span className="w-9 shrink-0 text-right font-mono text-xs tabular-nums text-text-faint">
                     {chapter.chapter_index + 1}
                   </span>
                   <span className="min-w-0 flex-1 truncate text-sm text-text-dim">
@@ -125,7 +125,7 @@ export function ChapterPickerSheet({
                   <Link
                     href={`/read?id=${bookId}&chapter=${chapter.id}`}
                     onClick={onClose}
-                    className="inline-flex size-11 items-center justify-center rounded-lg text-xs font-semibold text-text-mute transition-[color,background-color,transform] hover:bg-raised hover:text-accent active:scale-[0.96]"
+                    className="inline-flex size-11 items-center justify-center rounded-lg text-xs font-medium text-text-mute transition-[color,background-color,transform] hover:bg-raised hover:text-accent active:scale-[0.96]"
                     aria-label={`Đọc ${chapter.title}`}
                   >
                     Đọc
@@ -133,7 +133,7 @@ export function ChapterPickerSheet({
                   <Link
                     href={`/listen?id=${bookId}&chapter=${chapter.id}`}
                     onClick={onClose}
-                    className="inline-flex size-11 items-center justify-center rounded-lg bg-accent/10 text-xs font-semibold text-accent transition-[background-color,transform] hover:bg-accent/20 active:scale-[0.96]"
+                    className="inline-flex size-11 items-center justify-center rounded-lg bg-accent/10 text-xs font-medium text-accent transition-[background-color,transform] hover:bg-accent/20 active:scale-[0.96]"
                     aria-label={`Nghe ${chapter.title}`}
                   >
                     Nghe

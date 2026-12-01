@@ -33,20 +33,20 @@ export function BookCard({ book, priority }: { book: Book; priority?: boolean })
       <div className="relative group">
         <Link
           href={`/book?id=${book.id}`}
-          className="block bg-surface dark:bg-raised rounded-2xl shadow-sm card-hover overflow-hidden border border-hairline-soft dark:border-hairline/60 hover:border-accent/30 dark:hover:border-accent/40/60 transition-colors duration-200"
+          className="block bg-surface rounded-2xl card-hover overflow-hidden border border-hairline-soft hover:border-hairline"
         >
-          <div className="aspect-2/3 bg-linear-to-br from-raised to-raised-hi dark:from-raised dark:to-raised-hi relative overflow-hidden">
+          <div className="aspect-2/3 bg-raised relative overflow-hidden">
             {book.cover_url ? (
               <Image
                 src={book.cover_url}
                 alt={book.title}
                 fill
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-                className="object-cover group-hover:scale-105 transition-transform duration-300"
+                className="object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none"
                 priority={priority}
               />
             ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center text-accent dark:text-accent-dim px-3">
+              <div className="w-full h-full flex flex-col items-center justify-center text-text-faint px-3">
                 <svg
                   className="w-12 h-12 mb-2"
                   fill="none"
@@ -69,7 +69,7 @@ export function BookCard({ book, priority }: { book: Book; priority?: boolean })
           <div className="p-3 flex flex-col">
             {/* Title - fixed 2 lines max */}
             <h3
-              className="font-semibold text-text dark:text-text text-sm leading-[1.3] h-[calc(1.3em*2)] line-clamp-2 mb-1 group-hover:text-accent dark:group-hover:text-accent transition-colors"
+              className="font-medium text-text dark:text-text text-sm leading-[1.3] h-[calc(1.3em*2)] line-clamp-2 mb-1 group-hover:text-accent dark:group-hover:text-accent transition-colors"
               title={book.title}
             >
               {book.title}
@@ -103,7 +103,7 @@ export function BookCard({ book, priority }: { book: Book; priority?: boolean })
                   <GenreTag key={g.id} genre={g} />
                 ))}
                 {book.genres.length > 2 && (
-                  <span className="text-[10px] text-text-mute dark:text-text-mute leading-5">
+                  <span className="text-xs text-text-mute dark:text-text-mute leading-5">
                     +{book.genres.length - 2}
                   </span>
                 )}
@@ -120,7 +120,7 @@ export function BookCard({ book, priority }: { book: Book; priority?: boolean })
               e.stopPropagation();
               setShowConfirm(true);
             }}
-            className="absolute top-2 left-2 min-h-11 min-w-11 rounded-lg bg-black/50 text-white/80 hover:bg-vermillion hover:text-white opacity-0 group-hover:opacity-100 transition-[opacity,background-color,color,transform] duration-200 active:scale-[0.96] backdrop-blur-sm z-10"
+            className="absolute top-2 left-2 min-h-11 min-w-11 rounded-lg bg-black/50 text-white/80 hover:bg-vermillion hover:text-ink opacity-0 group-hover:opacity-100 transition-[opacity,background-color,color,transform] duration-200 active:scale-[0.96] z-10"
             title="Xóa truyện"
           >
             <svg

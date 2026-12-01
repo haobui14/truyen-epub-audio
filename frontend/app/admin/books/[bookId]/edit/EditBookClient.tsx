@@ -136,7 +136,7 @@ export default function EditBookClient() {
       <nav className="flex items-center gap-2 text-sm text-text-mute dark:text-text-mute min-w-0">
         <Link
           href="/"
-          className="hover:text-accent dark:hover:text-accent transition-colors shrink-0"
+          className="-ml-1 inline-flex min-h-11 items-center rounded-lg px-1 transition-colors hover:text-text shrink-0"
         >
           Thư viện
         </Link>
@@ -177,7 +177,7 @@ export default function EditBookClient() {
         </span>
       </nav>
 
-      <h1 className="text-2xl font-bold text-text dark:text-text">
+      <h1 className="text-2xl font-medium text-text dark:text-text">
         Chỉnh sửa truyện
       </h1>
 
@@ -199,7 +199,7 @@ export default function EditBookClient() {
             />
           </svg>
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-vermillion">
+            <p className="text-sm font-medium text-vermillion">
               Phân tích thất bại
             </p>
             <p className="text-xs text-text-dim dark:text-text-mute mt-0.5 break-words">
@@ -211,9 +211,9 @@ export default function EditBookClient() {
       )}
 
       {/* Book Info */}
-      <section className="bg-surface dark:bg-raised rounded-2xl border border-hairline-soft dark:border-hairline shadow-sm overflow-hidden">
+      <section className="bg-surface dark:bg-raised rounded-2xl border border-hairline-soft dark:border-hairline overflow-hidden">
         <div className="px-5 py-4 border-b border-hairline-soft dark:border-hairline">
-          <h2 className="text-sm font-semibold text-text dark:text-text">
+          <h2 className="text-sm font-medium text-text dark:text-text">
             Thông tin cơ bản
           </h2>
         </div>
@@ -229,9 +229,9 @@ export default function EditBookClient() {
       </section>
 
       {/* Genres */}
-      <section className="bg-surface dark:bg-raised rounded-2xl border border-hairline-soft dark:border-hairline shadow-sm">
+      <section className="bg-surface dark:bg-raised rounded-2xl border border-hairline-soft dark:border-hairline">
         <div className="px-5 py-4 border-b border-hairline-soft dark:border-hairline">
-          <h2 className="text-sm font-semibold text-text dark:text-text">
+          <h2 className="text-sm font-medium text-text dark:text-text">
             Thể loại
           </h2>
         </div>
@@ -241,9 +241,9 @@ export default function EditBookClient() {
       </section>
 
       {/* Chapters */}
-      <section className="bg-surface dark:bg-raised rounded-2xl border border-hairline-soft dark:border-hairline shadow-sm overflow-hidden">
+      <section className="bg-surface dark:bg-raised rounded-2xl border border-hairline-soft dark:border-hairline overflow-hidden">
         <div className="px-5 py-4 border-b border-hairline-soft dark:border-hairline flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-text dark:text-text">
+          <h2 className="text-sm font-medium text-text dark:text-text">
             Danh sách chương
             {chaptersData && (
               <span className="ml-2 text-xs font-medium text-text-mute bg-raised dark:bg-raised-hi px-2 py-0.5 rounded-full">
@@ -284,9 +284,9 @@ export default function EditBookClient() {
       {/* Append chapters from an updated file — the "webnovel got new
           chapters" flow. Keeps every existing chapter row (and therefore all
           reading progress), unlike reparse below. */}
-      <section className="bg-surface dark:bg-raised rounded-2xl border border-hairline-soft dark:border-hairline shadow-sm overflow-hidden">
+      <section className="bg-surface dark:bg-raised rounded-2xl border border-hairline-soft dark:border-hairline overflow-hidden">
         <div className="px-5 py-4 border-b border-hairline-soft dark:border-hairline">
-          <h2 className="text-sm font-semibold text-text dark:text-text">
+          <h2 className="text-sm font-medium text-text dark:text-text">
             Cập nhật chương mới từ file
           </h2>
         </div>
@@ -303,9 +303,9 @@ export default function EditBookClient() {
       </section>
 
       {/* Reparse */}
-      <section className="bg-surface dark:bg-raised rounded-2xl border border-hairline-soft dark:border-hairline shadow-sm overflow-hidden">
+      <section className="bg-surface dark:bg-raised rounded-2xl border border-hairline-soft dark:border-hairline overflow-hidden">
         <div className="px-5 py-4 border-b border-hairline-soft dark:border-hairline">
-          <h2 className="text-sm font-semibold text-text dark:text-text">
+          <h2 className="text-sm font-medium text-text dark:text-text">
             Phân tích lại từ file gốc
           </h2>
         </div>
@@ -367,9 +367,9 @@ export default function EditBookClient() {
       </section>
 
       {/* Auto-split */}
-      <section className="bg-surface dark:bg-raised rounded-2xl border border-hairline-soft dark:border-hairline shadow-sm overflow-hidden">
+      <section className="bg-surface dark:bg-raised rounded-2xl border border-hairline-soft dark:border-hairline overflow-hidden">
         <div className="px-5 py-4 border-b border-hairline-soft dark:border-hairline">
-          <h2 className="text-sm font-semibold text-text dark:text-text">
+          <h2 className="text-sm font-medium text-text dark:text-text">
             Tự động tách chương
           </h2>
         </div>
@@ -451,9 +451,9 @@ export default function EditBookClient() {
       </section>
 
       {/* Strip string */}
-      <section className="bg-surface dark:bg-raised rounded-2xl border border-hairline-soft dark:border-hairline shadow-sm overflow-hidden">
+      <section className="bg-surface dark:bg-raised rounded-2xl border border-hairline-soft dark:border-hairline overflow-hidden">
         <div className="px-5 py-4 border-b border-hairline-soft dark:border-hairline">
-          <h2 className="text-sm font-semibold text-text dark:text-text">
+          <h2 className="text-sm font-medium text-text dark:text-text">
             Xóa chuỗi khỏi tất cả chương
           </h2>
         </div>
@@ -531,7 +531,7 @@ export default function EditBookClient() {
                 </p>
               )}
               {stripResult.samples.length > 0 && (
-                <ul className="text-[11px] text-text-mute dark:text-text-mute font-mono space-y-0.5">
+                <ul className="text-xs text-text-mute dark:text-text-mute font-mono space-y-0.5">
                   {stripResult.samples.slice(0, 5).map((sample, i) => (
                     <li key={i} className="truncate">− {sample}</li>
                   ))}
@@ -549,9 +549,9 @@ export default function EditBookClient() {
       </section>
 
       {/* Danger Zone */}
-      <section className="bg-surface dark:bg-raised rounded-2xl border border-vermillion/30 dark:border-vermillion/40/50 shadow-sm overflow-hidden">
+      <section className="bg-surface dark:bg-raised rounded-2xl border border-vermillion/30 dark:border-vermillion/40/50 overflow-hidden">
         <div className="px-5 py-4 border-b border-vermillion/30 dark:border-vermillion/40/30">
-          <h2 className="text-sm font-semibold text-vermillion dark:text-vermillion">
+          <h2 className="text-sm font-medium text-vermillion dark:text-vermillion">
             Vùng nguy hiểm
           </h2>
         </div>
@@ -685,7 +685,7 @@ function BookInfoEditor({
       <div className="flex flex-col sm:flex-row gap-5">
         {/* Cover image */}
         <div className="shrink-0 flex flex-col items-center gap-2">
-          <div className="w-28 h-40 rounded-xl overflow-hidden bg-linear-to-br from-raised to-raised-hi dark:from-raised dark:to-raised-hi border border-hairline-soft dark:border-hairline shadow-sm">
+          <div className="w-28 h-40 rounded-xl overflow-hidden bg-raised border border-hairline-soft dark:border-hairline">
             {currentCover ? (
               <Image
                 src={currentCover}
@@ -821,7 +821,7 @@ function BookInfoEditor({
       <button
         type="submit"
         disabled={saving}
-        className="flex items-center gap-2 bg-accent text-white text-sm font-medium px-5 py-2 rounded-lg hover:bg-accent-dim disabled:opacity-60 transition-colors"
+        className="flex items-center gap-2 bg-accent text-ink text-sm font-medium px-5 py-2 rounded-lg hover:bg-accent-dim disabled:opacity-60 transition-colors"
       >
         {saving && <Spinner className="w-4 h-4" />}
         {saving ? "Đang lưu…" : "Lưu thay đổi"}
@@ -1008,7 +1008,7 @@ function AppendChaptersForm({
               ? `✓ Đã thêm ${result.appended} chương mới — tổng ${result.new_total} chương.`
               : "Không có chương mới nào trong file."}
           </p>
-          <p className="text-[11px] text-text-mute dark:text-text-mute">
+          <p className="text-xs text-text-mute dark:text-text-mute">
             File có {result.parsed_chapters} chương, truyện trước đó có{" "}
             {result.existing_chapters} chương
             {result.skipped_duplicates > 0 &&
@@ -1162,7 +1162,7 @@ function AddChapterForm({
             <button
               type="submit"
               disabled={saving}
-              className="flex items-center gap-1.5 bg-accent text-white text-xs font-medium px-4 py-2 rounded-lg hover:bg-accent-dim disabled:opacity-60 transition-colors"
+              className="flex items-center gap-1.5 bg-accent text-ink text-xs font-medium px-4 py-2 rounded-lg hover:bg-accent-dim disabled:opacity-60 transition-colors"
             >
               {saving && <Spinner className="w-3 h-3" />}
               {saving ? "Đang lưu…" : "Thêm chương"}

@@ -3,44 +3,69 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* ─── Lacquered ink palette (OKLCH) ─────────────────────── */
-  --color-ink: oklch(0.16 0.012 260);
-  --color-surface: oklch(0.2 0.014 260);
-  --color-raised: oklch(0.235 0.014 260);
-  --color-raised-hi: oklch(0.27 0.015 260);
-  --color-hairline: oklch(0.32 0.013 260);
-  --color-hairline-soft: oklch(0.27 0.012 260 / 0.6);
+  /* ─── Grounds ────────────────────────────────────────────────
+     Taken from the story-flame mark: a warm near-black under the cream
+     ink, one jade accent. The interface stays neutral; colour comes from
+     the book covers. Four ground steps, two rules, one control edge. */
+  --color-ink: #121110; /* page ground */
+  --color-surface: #1b1a18; /* panels and cards */
+  --color-raised: #24221f; /* controls, inputs, hover */
+  --color-raised-hi: #2e2c28; /* pressed / selected control */
+  --color-hairline: #3d3a35; /* 1px rules and card edges */
+  --color-hairline-soft: #2a2825; /* quiet dividers */
+  --color-field: #6e6a63; /* input and checkbox edges: 3:1 on surface */
 
-  /* ─── Typography colors ─────────────────────────────────── */
-  --color-text: oklch(0.96 0.004 260);
-  --color-text-dim: oklch(0.78 0.006 260);
-  --color-text-mute: oklch(0.6 0.008 260);
-  --color-text-faint: oklch(0.46 0.01 260);
+  /* ─── Text (contrast on ink / surface / raised) ──────────── */
+  --color-text: #f2eee4; /* cream from the mark: 16 / 15 / 13.7 */
+  --color-text-dim: #d3cec3; /* secondary reading text: 12 / 11 / 10 */
+  --color-text-mute: #a8a398; /* labels and meta: 7.5 / 6.9 / 6.3 */
+  --color-text-faint: #959086; /* dates and counts: 5.9 / 5.5 / 5.0 */
 
-  /* ─── Accents ───────────────────────────────────────────── */
-  /* Primary: jade. Vermillion reserved for seal moments. */
-  --color-accent: oklch(0.74 0.11 165);
-  --color-accent-dim: oklch(0.62 0.1 165);
-  --color-accent-glow: oklch(0.74 0.11 165 / 0.18);
-  --color-gold: oklch(0.8 0.1 85);
-  --color-gold-dim: oklch(0.66 0.09 85);
-  --color-vermillion: oklch(0.62 0.18 27);
-  --color-vermillion-dim: oklch(0.55 0.18 27);
+  /* ─── One accent, plus two state colours ─────────────────────
+     Jade marks the main action, links, focus and progress. Gold is only
+     a state (finished, cached), vermillion only errors and destructive
+     actions. Glows are retired: --color-accent-glow is transparent so no
+     old glow class can bring one back. */
+  --color-accent: #69c7a2; /* jade from the mark; ink on it 9.2:1 */
+  --color-accent-dim: #58b08f; /* hover / pressed step */
+  --color-accent-glow: transparent;
+  --color-gold: #d6b46a;
+  --color-gold-dim: #b8974f;
+  --color-vermillion: #ee6f5a; /* 6.3:1 on ink; ink on it 6.3:1 */
+  --color-vermillion-dim: #d4583f;
 
-  /* ─── Cultivation realm tints (dark-tuned) ──────────────── */
-  --color-realm-slate: oklch(0.72 0.04 260);
-  --color-realm-emerald: oklch(0.74 0.12 162);
-  --color-realm-yellow: oklch(0.82 0.13 92);
-  --color-realm-orange: oklch(0.74 0.14 55);
-  --color-realm-pink: oklch(0.76 0.12 0);
-  --color-realm-violet: oklch(0.72 0.13 295);
-  --color-realm-blue: oklch(0.72 0.12 235);
-  --color-realm-red: oklch(0.68 0.18 25);
+  /* ─── Cultivation realm tints (data colours, dark-tuned) ─────
+     Violet is out of the system: that realm moved to rose. */
+  --color-realm-slate: oklch(0.74 0.02 80);
+  --color-realm-emerald: oklch(0.76 0.1 162);
+  --color-realm-yellow: oklch(0.83 0.12 92);
+  --color-realm-orange: oklch(0.75 0.13 55);
+  --color-realm-pink: oklch(0.77 0.11 10);
+  --color-realm-violet: oklch(0.72 0.12 345);
+  --color-realm-blue: oklch(0.74 0.1 235);
+  --color-realm-red: oklch(0.69 0.17 25);
 
-  /* ─── Fonts ─────────────────────────────────────────────── */
-  --font-display: "Cormorant Garamond", "Times New Roman", serif;
-  --font-sans: "Inter Variable", "Segoe UI", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  /* ─── Type: IBM Plex Sans + IBM Plex Mono (both carry Vietnamese) ─
+     One family for headings and text; weights 400 and 500 only. The mono
+     is for counts, times and chapter numbers, never for labels. */
+  --font-display: "IBM Plex Sans Variable", "IBM Plex Sans", "Segoe UI",
+    system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans Variable", "IBM Plex Sans", "Segoe UI",
+    system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Nothing under 13px: the smallest step (text-xs) is 13px. */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.25rem;
+
+  /* ─── Radius scale: 4 covers and tags, 8 controls, 12 panels,
+     16 sheets, full for pills and round buttons. md, xl, 2xl and 3xl
+     are folded into it so the old classes land on the scale:
+     sm/md -> 4, lg/xl -> 8, 2xl -> 12, 3xl -> 16. */
+  --radius-md: 0.25rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.75rem;
+  --radius-3xl: 1rem;
 }
 
 :root {
@@ -71,6 +96,49 @@ body {
   padding-bottom: var(--sab);
   padding-left: var(--sal);
   padding-right: var(--sar);
+}
+
+@layer base {
+  html {
+    /* A focused control never hides under the fixed header (3.5rem) or the
+       tab bar (3.5rem) when the keyboard scrolls it into view. */
+    scroll-padding-top: calc(3.5rem + var(--sat) + 0.75rem);
+    scroll-padding-bottom: calc(3.5rem + var(--sab) + 0.75rem);
+  }
+
+  body {
+    font-feature-settings: "kern", "calt";
+  }
+
+  /* Headings: Plex Sans at 500 with a slight negative track. Utilities
+     (font-*, tracking-*) still win, this is only the default. */
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+  h1 {
+    letter-spacing: -0.025em;
+  }
+
+  /* Counts and times line up. */
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* One focus ring everywhere: 2px jade, off the edge, never animated.
+     Components that draw their own ring-2 keep it; this covers the rest. */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-accent) 35%, transparent);
+    color: var(--color-text);
+  }
 }
 
 /* ─── Native WebView feel (Android) ──────────────────────── */
@@ -110,9 +178,9 @@ body {
   animation: sheet-in 0.3s cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* A clean white inset reads consistently over the dark lacquered chrome. */
+/* A 1px cream inset keeps a cover's edge on the warm ground. */
 .image-outline {
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 10%);
+  box-shadow: inset 0 0 0 1px rgb(242 238 228 / 10%);
 }
 
 /* ─── Audio seek bar (jade) ──────────────────────────────── */
@@ -127,7 +195,6 @@ input[type="range"]::-webkit-slider-thumb {
   border-radius: 50%;
   background: var(--color-text);
   border: 2px solid var(--color-accent);
-  box-shadow: 0 0 12px var(--color-accent-glow);
   cursor: pointer;
   margin-top: -1px;
 }
@@ -137,7 +204,6 @@ input[type="range"]::-moz-range-thumb {
   border-radius: 50%;
   background: var(--color-text);
   border: 2px solid var(--color-accent);
-  box-shadow: 0 0 12px var(--color-accent-glow);
   cursor: pointer;
 }
 
@@ -191,9 +257,13 @@ input[type="range"].range-track::-webkit-slider-thumb {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-hairline);
 }
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-raised-hi) transparent;
+/* In the base layer, so a utility such as [scrollbar-width:none] on the
+   swipe rows can still hide the bar (an unlayered * rule outranked it). */
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-raised-hi) transparent;
+  }
 }
 .scrollbar-thin::-webkit-scrollbar {
   width: 6px;
@@ -249,53 +319,23 @@ input[type="range"].range-track::-webkit-slider-thumb {
   animation-delay: 0.45s;
 }
 
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-.animate-float {
-  animation: float 4s ease-in-out infinite;
-}
-
-/* Player cover breathing halo */
-@keyframes breathe {
-  0%,
-  100% {
-    opacity: 0.18;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.45;
-    transform: scale(1.02);
-  }
-}
-.animate-breathe {
-  animation: breathe 3.2s ease-in-out infinite;
-}
-
-/* ─── Reader content (serif body) ────────────────────────── */
+/* ─── Reader content ─────────────────────────────────────── */
+/* The reader's face is the reader's own choice (inline fontFamily from
+   the reading settings); serif is only the fallback before it loads. */
 .reader-content {
-  font-family: var(--font-display);
+  font-family: serif;
   word-break: break-word;
   hyphens: auto;
 }
 
-/* ─── Card hover lift ────────────────────────────────────── */
+/* ─── Linked card: lifts 2px, its cover zooms inside the frame ─ */
 .card-hover {
   transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+    transform 0.2s cubic-bezier(0.2, 0, 0, 1),
+    border-color 0.2s ease;
 }
 .card-hover:hover {
-  transform: translateY(-3px);
-  box-shadow:
-    0 12px 28px -4px rgba(0, 0, 0, 0.4),
-    0 4px 8px -2px rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
 }
 
 @media (prefers-reduced-motion: reduce) {

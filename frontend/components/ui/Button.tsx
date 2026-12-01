@@ -15,9 +15,9 @@ function classes(...values: Array<string | false | null | undefined>) {
 const variantClasses: Record<ButtonVariant, string> = {
   primary: "bg-accent text-ink hover:bg-accent-dim",
   secondary:
-    "border border-hairline bg-raised text-text hover:bg-raised-hi",
-  danger: "bg-vermillion text-white hover:bg-vermillion-dim",
-  ghost: "bg-transparent text-text-dim hover:bg-raised",
+    "border border-hairline bg-raised text-text hover:border-field hover:bg-raised-hi",
+  danger: "bg-vermillion text-ink hover:bg-vermillion-dim",
+  ghost: "bg-transparent text-text-dim hover:bg-raised hover:text-text",
 };
 
 export interface ActionButtonProps
@@ -49,7 +49,7 @@ export const ActionButton = forwardRef<HTMLButtonElement, ActionButtonProps>(
         disabled={disabled || loading}
         aria-busy={loading || undefined}
         className={classes(
-          "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold",
+          "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium",
           "transition-[color,background-color,border-color,opacity,transform] duration-200 ease-[cubic-bezier(0.2,0,0,1)]",
           "active:scale-[0.96] disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:scale-100",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink",

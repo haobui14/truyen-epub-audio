@@ -57,17 +57,17 @@ function LevelBadge({ totalExp }: { totalExp: number }) {
         </svg>
         {/* Level number */}
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-3xl font-black text-text dark:text-text leading-none">
+          <span className="text-3xl font-medium text-text dark:text-text leading-none">
             {lvl.level}
           </span>
-          <span className="text-[10px] font-semibold text-text-mute uppercase tracking-wider mt-0.5">
+          <span className="text-xs font-medium text-text-mute mt-0.5">
             Cấp độ
           </span>
         </div>
       </div>
       <div className="text-center">
         <p
-          className="text-base font-bold"
+          className="text-base font-medium"
           style={{ color: lvl.color }}
         >
           {lvl.title}
@@ -95,7 +95,7 @@ function StatCard({
   return (
     <div className="bg-surface dark:bg-raised rounded-2xl p-4 border border-hairline-soft dark:border-hairline flex flex-col items-center gap-2">
       <div className="text-accent dark:text-accent">{icon}</div>
-      <p className="text-2xl font-black text-text dark:text-text tabular-nums">
+      <p className="text-2xl font-medium text-text dark:text-text tabular-nums">
         {value}
       </p>
       <p className="text-xs font-medium text-text-mute dark:text-text-mute text-center">
@@ -137,20 +137,20 @@ function RealmTable({ totalExp }: { totalExp: number }) {
             key={realm.name}
             className={`flex items-center justify-between px-4 py-2.5 rounded-xl border transition-colors ${
               isCurrentRealm
-                ? "border-2 bg-accent/15 dark:bg-accent/30"
+                ? "border-2 bg-raised-hi"
                 : isPassed
-                ? "border-hairline-soft dark:border-hairline/50 bg-ink/50 dark:bg-raised/30"
-                : "border-hairline-soft dark:border-hairline/50"
+                ? "border-hairline-soft bg-raised/40"
+                : "border-hairline-soft"
             }`}
             style={isCurrentRealm ? { borderColor: firstLevel.color } : undefined}
           >
             <div className="flex items-center gap-2.5">
               {isPassed ? (
-                <svg className="w-4 h-4 text-green-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 text-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
                 </svg>
               ) : isLocked ? (
-                <svg className="w-4 h-4 text-text-faint dark:text-text-dim shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 text-text-faint shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                 </svg>
               ) : (
@@ -160,12 +160,8 @@ function RealmTable({ totalExp }: { totalExp: number }) {
                 />
               )}
               <span
-                className={`text-sm font-semibold ${
-                  isCurrentRealm
-                    ? "text-text dark:text-text"
-                    : isPassed
-                    ? "text-text-mute dark:text-text-mute"
-                    : "text-text-mute dark:text-text-mute"
+                className={`text-sm font-medium ${
+                  isCurrentRealm ? "text-text" : "text-text-mute"
                 }`}
               >
                 {realm.name}
@@ -325,7 +321,7 @@ export default function ProfilePage() {
       {/* Back */}
       <Link
         href="/"
-        className="inline-flex items-center gap-1.5 text-sm text-text-mute hover:text-text-dim dark:text-text-mute dark:hover:text-text-dim transition-colors mb-6"
+        className="-ml-1 inline-flex min-h-11 items-center gap-1.5 rounded-lg px-1 text-sm text-text-mute hover:text-text transition-colors mb-3"
       >
         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -334,7 +330,7 @@ export default function ProfilePage() {
       </Link>
 
       {/* Header card */}
-      <div className="bg-surface dark:bg-raised rounded-3xl border border-hairline-soft dark:border-hairline p-6 mb-5 shadow-sm">
+      <div className="bg-surface dark:bg-raised rounded-3xl border border-hairline-soft dark:border-hairline p-6 mb-5">
         <div className="flex items-start gap-4 mb-6">
           {/* Avatar + edit button */}
           <div className="relative shrink-0">
@@ -345,34 +341,37 @@ export default function ProfilePage() {
                 width={64}
                 height={64}
                 unoptimized
-                className="w-16 h-16 rounded-2xl object-cover shadow-md"
+                className="w-16 h-16 rounded-2xl object-cover"
               />
             ) : (
               <div
-                className="w-16 h-16 rounded-2xl flex items-center justify-center text-xl font-black text-white shadow-md"
+                className="w-16 h-16 rounded-2xl flex items-center justify-center text-xl font-medium text-ink"
                 style={{ backgroundColor: lvl.color }}
               >
                 {initials}
               </div>
             )}
+            {/* 44px button; the 24px badge inside it is the visual. */}
             <button
               onClick={openEdit}
-              className="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-surface dark:bg-raised-hi border border-hairline-soft dark:border-hairline shadow flex items-center justify-center"
+              className="group/edit absolute -bottom-3.5 -right-3.5 inline-flex size-11 items-center justify-center rounded-full"
               aria-label="Chỉnh sửa hồ sơ"
             >
-              <svg className="w-3 h-3 text-text-dim dark:text-text-faint" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536M9 13l6.586-6.586a2 2 0 012.828 0l.172.172a2 2 0 010 2.828L12 16H9v-3z" />
-              </svg>
+              <span className="flex size-6 items-center justify-center rounded-full border border-hairline bg-raised-hi transition-colors group-hover/edit:bg-hairline">
+                <svg className="w-3 h-3 text-text-dim" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536M9 13l6.586-6.586a2 2 0 012.828 0l.172.172a2 2 0 010 2.828L12 16H9v-3z" />
+                </svg>
+              </span>
             </button>
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-lg font-bold text-text dark:text-text truncate">
+            <p className="text-lg font-medium text-text dark:text-text truncate">
               {user.display_name || user.email}
             </p>
             {user.display_name && (
               <p className="text-xs text-text-mute truncate">{user.email}</p>
             )}
-            <p className="text-sm font-semibold mt-0.5" style={{ color: lvl.color }}>
+            <p className="text-sm font-medium mt-0.5" style={{ color: lvl.color }}>
               {lvl.title}
             </p>
             <p className="text-xs text-text-mute mt-1 tabular-nums">
@@ -449,14 +448,14 @@ export default function ProfilePage() {
       </div>
 
       {/* How to earn EXP */}
-      <div className="bg-accent/15 dark:bg-accent/30 rounded-2xl border border-accent/30 dark:border-accent/40/40 p-4 mb-5">
-        <h3 className="text-sm font-bold text-accent-dim dark:text-accent mb-2 flex items-center gap-1.5">
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div className="bg-surface rounded-2xl border border-hairline-soft p-4 mb-5">
+        <h3 className="text-sm font-medium text-text mb-2 flex items-center gap-1.5">
+          <svg className="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
           </svg>
           Cách nhận EXP
         </h3>
-        <ul className="space-y-1 text-xs text-accent dark:text-accent">
+        <ul className="space-y-1 text-sm leading-relaxed text-text-dim">
           <li>• <strong>Mỗi chương đã qua</strong>: 30 EXP, dù đọc hay nghe</li>
           <li>• Tính theo vị trí hiện tại của bạn trong từng truyện</li>
           <li>• Đọc/nghe đến chương cuối: cả truyện được tính</li>
@@ -465,8 +464,8 @@ export default function ProfilePage() {
       </div>
 
       {/* Realm table */}
-      <div className="bg-surface dark:bg-raised rounded-2xl border border-hairline-soft dark:border-hairline p-4 shadow-sm">
-        <h3 className="text-sm font-bold text-text-dim dark:text-text-faint mb-3">
+      <div className="bg-surface rounded-2xl border border-hairline-soft p-4">
+        <h3 className="text-sm font-medium text-text mb-3">
           Bảng cảnh giới tu luyện
         </h3>
         <RealmTable totalExp={totalExp} />
@@ -487,8 +486,8 @@ export default function ProfilePage() {
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4"
           onClick={(e) => { if (e.target === e.currentTarget) setEditOpen(false); }}
         >
-          <div className="bg-surface dark:bg-raised rounded-3xl shadow-2xl p-6 w-full max-w-sm">
-            <h2 className="text-lg font-bold text-text dark:text-text mb-5">
+          <div className="bg-surface dark:bg-raised rounded-3xl p-6 w-full max-w-sm">
+            <h2 className="text-lg font-medium text-text dark:text-text mb-5">
               Chỉnh sửa hồ sơ
             </h2>
 
@@ -507,11 +506,11 @@ export default function ProfilePage() {
                     width={80}
                     height={80}
                     unoptimized
-                    className="w-20 h-20 rounded-2xl object-cover shadow"
+                    className="w-20 h-20 rounded-2xl object-cover"
                   />
                 ) : (
                   <div
-                    className="w-20 h-20 rounded-2xl flex items-center justify-center text-2xl font-black text-white shadow"
+                    className="w-20 h-20 rounded-2xl flex items-center justify-center text-2xl font-medium text-ink"
                     style={{ backgroundColor: lvl.color }}
                   >
                     {initials}
@@ -529,7 +528,7 @@ export default function ProfilePage() {
                 <button
                   type="button"
                   onClick={() => setEditAvatar(null)}
-                  className="text-xs text-vermillion hover:text-vermillion"
+                  className="inline-flex min-h-11 items-center text-sm text-vermillion underline-offset-4 hover:underline"
                 >
                   Xoá ảnh
                 </button>
@@ -538,7 +537,7 @@ export default function ProfilePage() {
 
             {/* Display name input */}
             <label className="block mb-4">
-              <span className="text-sm font-medium text-text-dim dark:text-text-faint mb-1.5 block">
+              <span className="text-sm font-medium text-text-dim mb-1.5 block">
                 Tên hiển thị
               </span>
               <input
@@ -547,12 +546,12 @@ export default function ProfilePage() {
                 onChange={(e) => setEditName(e.target.value)}
                 placeholder={user.email}
                 maxLength={50}
-                className="w-full rounded-xl border border-hairline-soft dark:border-hairline bg-ink dark:bg-raised-hi px-4 py-2.5 text-sm text-text dark:text-text placeholder-text-faint focus:outline-none focus:ring-2 focus:ring-accent"
+                className="w-full h-12 rounded-lg border border-field bg-raised px-3.5 text-base text-text placeholder:text-text-faint outline-none transition-colors focus:border-accent focus:ring-2 focus:ring-accent/40"
               />
             </label>
 
             {saveError && (
-              <p className="text-xs text-vermillion mb-3">{saveError}</p>
+              <p role="alert" className="text-sm text-vermillion mb-3">{saveError}</p>
             )}
 
             <div className="flex gap-2.5">
@@ -560,7 +559,7 @@ export default function ProfilePage() {
                 type="button"
                 onClick={() => setEditOpen(false)}
                 disabled={saving}
-                className="flex-1 py-2.5 rounded-xl text-sm font-semibold border border-hairline-soft dark:border-hairline text-text-dim dark:text-text-mute hover:bg-ink dark:hover:bg-raised-hi transition-colors disabled:opacity-50"
+                className="flex-1 h-11 rounded-lg text-sm font-medium border border-hairline bg-raised text-text hover:border-field hover:bg-raised-hi transition-colors disabled:opacity-50"
               >
                 Huỷ
               </button>
@@ -568,9 +567,9 @@ export default function ProfilePage() {
                 type="button"
                 onClick={handleSave}
                 disabled={saving}
-                className="flex-1 py-2.5 rounded-xl text-sm font-semibold bg-accent hover:bg-accent-dim text-white transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                className="flex-1 h-11 rounded-lg text-sm font-medium bg-accent hover:bg-accent-dim text-ink transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
               >
-                {saving && <Spinner className="w-4 h-4 text-white" />}
+                {saving && <Spinner className="w-4 h-4 text-ink" />}
                 Lưu
               </button>
             </div>

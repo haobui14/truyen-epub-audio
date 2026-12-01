@@ -518,7 +518,7 @@ export default function ListenPage() {
   const chapterRowVirtualizer = useVirtualizer({
     count: filteredChapters.length,
     getScrollElement: () => chapterListRef.current,
-    estimateSize: () => 41,
+    estimateSize: () => 44, // 44px rows: a full tap target
     overscan: 8,
   });
 
@@ -1226,7 +1226,7 @@ export default function ListenPage() {
       <div className="grid grid-cols-[auto_1fr_auto] items-center gap-2 mb-3">
         <Link
           href={`/book?id=${bookId}`}
-          className="-ml-2 p-2 text-text hover:text-accent transition-colors"
+          className="-ml-2 inline-flex size-11 items-center justify-center rounded-full text-text hover:bg-raised hover:text-text transition-colors"
           title={book.title}
           aria-label="Đóng trình phát"
         >
@@ -1245,7 +1245,7 @@ export default function ListenPage() {
           </svg>
         </Link>
         <div className="text-center min-w-0">
-          <p className="font-mono text-[9px] tracking-[0.2em] uppercase text-text-mute">
+          <p className="text-xs text-text-mute">
             Đang nghe
           </p>
           {currentChapter && (
@@ -1256,7 +1256,7 @@ export default function ListenPage() {
         </div>
         <Link
           href={`/read?id=${bookId}&chapter=${chapterId}`}
-          className="-mr-2 p-2 text-text hover:text-accent transition-colors"
+          className="-mr-2 inline-flex size-11 items-center justify-center rounded-full text-text hover:bg-raised hover:text-text transition-colors"
           title="Chuyển sang đọc"
           aria-label="Chuyển sang đọc"
         >
@@ -1287,10 +1287,10 @@ export default function ListenPage() {
         <div className="flex items-center justify-between mt-4 mb-1">
           <button
             onClick={() => setShowText((v) => !v)}
-            className={`flex min-h-11 items-center gap-1.5 text-xs font-medium px-3 rounded-lg border transition-colors ${
+            className={`flex min-h-11 items-center gap-1.5 whitespace-nowrap text-xs font-medium px-3 rounded-lg border transition-colors ${
               showText
-                ? "bg-accent/15 dark:bg-accent/15 border-accent/40 dark:border-accent/40 text-accent dark:text-accent"
-                : "border-hairline-soft dark:border-hairline text-text-mute dark:text-text-mute hover:border-accent/40 hover:text-accent dark:hover:text-accent"
+                ? "bg-text border-text text-ink"
+                : "border-hairline bg-raised text-text-dim hover:border-field hover:text-text"
             }`}
           >
             <svg
@@ -1312,9 +1312,9 @@ export default function ListenPage() {
           <button
             onClick={handleSaveOffline}
             disabled={isCached || isSaving || !chapterTextContent}
-            className={`flex min-h-11 items-center gap-1.5 text-xs font-medium px-3 rounded-lg border transition-colors ${
+            className={`flex min-h-11 items-center gap-1.5 whitespace-nowrap text-xs font-medium px-3 rounded-lg border transition-colors ${
               isCached
-                ? "border-accent/40 dark:border-accent/40 text-accent dark:text-accent bg-accent/10 dark:bg-accent/30"
+                ? "border-accent/40 text-accent bg-accent/10"
                 : "border-hairline-soft dark:border-hairline text-text-mute dark:text-text-mute hover:border-accent/40 hover:text-accent dark:hover:text-accent disabled:opacity-40"
             }`}
           >
@@ -1355,7 +1355,7 @@ export default function ListenPage() {
           {isAdmin && (
             <button
               onClick={handleOpenEdit}
-              className="flex min-h-11 items-center gap-1.5 text-xs font-medium px-3 rounded-lg border border-hairline-soft dark:border-hairline text-text-mute dark:text-text-mute hover:border-amber-400 hover:text-gold dark:hover:text-gold transition-colors"
+              className="flex min-h-11 items-center gap-1.5 whitespace-nowrap text-xs font-medium px-3 rounded-lg border border-hairline bg-raised text-text-dim hover:border-field hover:text-text transition-colors"
             >
               <svg
                 className="w-3.5 h-3.5"
@@ -1424,10 +1424,10 @@ export default function ListenPage() {
       {allChapters.length > 1 && (
         <div className="mt-6">
           <div className="flex items-center justify-between mb-2 px-1">
-            <p className="text-[11px] font-medium text-text-mute dark:text-text-mute uppercase tracking-wider">
+            <p className="text-xs font-medium text-text-mute dark:text-text-mute">
               Danh sách chương
             </p>
-            <span className="text-[11px] text-text-faint dark:text-text-dim tabular-nums">
+            <span className="text-xs text-text-faint dark:text-text-dim tabular-nums">
               {allChapters.length} chương
             </span>
           </div>
@@ -1451,7 +1451,7 @@ export default function ListenPage() {
               value={chapterSearch}
               onChange={(e) => setChapterSearch(e.target.value)}
               placeholder="Tìm chương..."
-              className="w-full pl-8 pr-8 py-2 text-base rounded-lg border border-hairline-soft dark:border-hairline bg-surface dark:bg-raised text-text-dim dark:text-text-faint placeholder-text-faint dark:placeholder-text-faint focus:outline-none focus:border-accent/40 dark:focus:border-accent transition-colors"
+              className="h-11 w-full pl-8 pr-8 text-base rounded-lg border border-field bg-raised text-text placeholder:text-text-faint outline-none transition-colors focus:border-accent focus:ring-2 focus:ring-accent/40"
             />
             {chapterSearch && (
               <button
@@ -1501,14 +1501,14 @@ export default function ListenPage() {
                         height: vi.size,
                         transform: `translateY(${vi.start}px)`,
                       }}
-                      className={`absolute left-0 top-0 w-full text-left px-4 py-2.5 text-sm transition-colors flex items-center justify-between gap-2 select-none border-b border-hairline-soft dark:border-hairline-soft ${
+                      className={`absolute left-0 top-0 w-full text-left px-4 text-sm transition-colors flex items-center justify-between gap-2 select-none border-b border-hairline-soft ${
                         isActiveRow
-                          ? "bg-accent/15 dark:bg-accent/60 text-accent-dim dark:text-accent font-medium"
-                          : "text-text-dim dark:text-text-mute hover:bg-ink dark:hover:bg-raised/60"
+                          ? "bg-accent/15 text-accent font-medium"
+                          : "text-text-dim hover:bg-raised"
                       }`}
                     >
                       <span className="truncate">
-                        <span className="text-[11px] font-mono text-text-faint dark:text-text-dim mr-2 tabular-nums">
+                        <span className="text-xs font-mono text-text-faint dark:text-text-dim mr-2 tabular-nums">
                           {String(ch.chapter_index + 1).padStart(2, "0")}
                         </span>
                         {ch.title}
@@ -1540,9 +1540,9 @@ export default function ListenPage() {
       {/* Edit chapter text modal */}
       {showEditModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-          <div className="bg-surface dark:bg-surface rounded-2xl shadow-2xl w-full max-w-2xl flex flex-col max-h-[90vh]">
+          <div className="bg-surface dark:bg-surface rounded-2xl w-full max-w-2xl flex flex-col max-h-[90vh]">
             <div className="flex items-center justify-between px-5 py-4 border-b border-hairline-soft dark:border-hairline-soft">
-              <h2 className="text-sm font-semibold text-text dark:text-text">
+              <h2 className="text-sm font-medium text-text dark:text-text">
                 Sửa văn bản — {currentChapter?.title}
               </h2>
               <button
@@ -1583,7 +1583,7 @@ export default function ListenPage() {
               <button
                 onClick={handleSaveEdit}
                 disabled={isSavingEdit}
-                className="text-sm px-4 py-2 rounded-lg bg-accent hover:bg-accent-dim disabled:opacity-50 text-white font-medium transition-colors flex items-center gap-2"
+                className="text-sm px-4 py-2 rounded-lg bg-accent hover:bg-accent-dim disabled:opacity-50 text-ink font-medium transition-colors flex items-center gap-2"
               >
                 {isSavingEdit && <Spinner className="w-3.5 h-3.5" />}
                 Lưu

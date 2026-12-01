@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -30,10 +30,14 @@ function timeAgo(dateStr: string): string {
   return `${Math.floor(days / 30)} tháng trước`;
 }
 
+// Clamped both ways: a stray negative progress_value (seen in real data) made
+// "-4%" and a negative CSS width, which the browser drops, so the bar drew full.
+const clampPct = (n: number) => Math.max(0, Math.min(100, n));
+
 function ProgressBar({ value, total }: { value: number; total?: number }) {
-  const pct = total && total > 0 ? Math.min(100, (value / total) * 100) : 0;
+  const pct = total && total > 0 ? clampPct((value / total) * 100) : 0;
   return (
-    <div className="h-1 w-full bg-raised dark:bg-raised-hi rounded-full overflow-hidden">
+    <div className="h-1 w-full bg-raised-hi rounded-full overflow-hidden">
       <div
         className="h-full bg-accent rounded-full transition-[width] duration-300"
         style={{ width: `${pct}%` }}
@@ -58,14 +62,14 @@ function BookRow({
   const readHref = `/read?id=${book.id}&chapter=${chapter.id}`;
   const pct =
     total_value && total_value > 0
-      ? Math.round((progress_value / total_value) * 100)
+      ? Math.round(clampPct((progress_value / total_value) * 100))
       : null;
 
   return (
-    <div className="group relative flex flex-wrap gap-x-3 rounded-xl border border-hairline-soft bg-surface p-3 transition-[border-color,box-shadow] hover:border-accent/40 hover:shadow-md">
+    <div className="group relative flex flex-wrap gap-x-3 rounded-2xl border border-hairline-soft bg-surface p-3 transition-[border-color,background-color] hover:border-hairline">
       <Link href={href} className="flex gap-3 flex-1 min-w-0">
       {/* Cover */}
-      <div className="image-outline relative h-[4.67rem] w-14 shrink-0 overflow-hidden rounded-lg bg-linear-to-br from-raised to-raised-hi">
+      <div className="image-outline relative h-[4.67rem] w-14 shrink-0 overflow-hidden rounded-md bg-raised">
         {book.cover_url ? (
           <Image
             src={book.cover_url}
@@ -77,7 +81,7 @@ function BookRow({
         ) : (
           <div className="w-full h-full flex items-center justify-center">
             <svg
-              className="w-6 h-6 text-accent dark:text-accent-dim"
+              className="w-6 h-6 text-text-faint"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -96,11 +100,11 @@ function BookRow({
       {/* Info */}
       <div className="flex-1 min-w-0 flex flex-col justify-between py-0.5">
         <div>
-          <h3 className="font-semibold text-sm text-text dark:text-text line-clamp-1 group-hover:text-accent dark:group-hover:text-accent transition-colors">
+          <h3 className="font-medium text-base text-text line-clamp-1">
             {book.title}
           </h3>
           {book.author && (
-            <p className="text-xs text-text-mute dark:text-text-mute truncate mt-0.5">
+            <p className="text-sm text-text-mute truncate mt-0.5">
               {book.author}
             </p>
           )}
@@ -108,14 +112,14 @@ function BookRow({
 
         <div className="mt-1.5 space-y-1.5">
           <div className="flex items-center">
-            <span className="text-xs text-text-mute dark:text-text-mute truncate">
+            <span className="text-sm text-text-dim truncate">
               {chapter.title}
             </span>
           </div>
 
           <ProgressBar value={progress_value} total={total_value} />
 
-          <div className="flex items-center justify-between text-[10px] text-text-mute dark:text-text-mute">
+          <div className="flex items-center justify-between text-xs text-text-mute tabular-nums">
             <span>{book.total_chapters} chương</span>
             <div className="flex items-center gap-2">
               {pct !== null && <span>{pct}%</span>}
@@ -193,8 +197,21 @@ function BookRow({
   );
 }
 
+function subscribeToAuth(onChange: () => void) {
+  window.addEventListener("auth-change", onChange);
+  return () => window.removeEventListener("auth-change", onChange);
+}
+
 export default function MyBooksPage() {
-  const [loggedIn, setLoggedIn] = useState(() => isLoggedIn());
+  // Read through useSyncExternalStore (server snapshot: signed out) rather than
+  // useState(isLoggedIn): the server has no token, so a signed-in visitor got
+  // the signed-out empty state from the server and the list from the browser,
+  // and React threw a hydration mismatch on every visit.
+  const loggedIn = useSyncExternalStore(
+    subscribeToAuth,
+    isLoggedIn,
+    () => false,
+  );
   const queryClient = useQueryClient();
   const { session, clearTrack } = usePlayerContext();
   const resetMutation = useMutation({
@@ -255,12 +272,6 @@ export default function MyBooksPage() {
     },
   });
 
-  useEffect(() => {
-    const h = () => setLoggedIn(isLoggedIn());
-    window.addEventListener("auth-change", h);
-    return () => window.removeEventListener("auth-change", h);
-  }, []);
-
   const { data, isLoading, error, refetch } = useQuery({
     // This query returns { entries, cached }, unlike the shared ["my-books"]
     // query on Home/Profile, which returns an array. A distinct key prevents
@@ -320,22 +331,22 @@ export default function MyBooksPage() {
       <ConnectivityStatus cached={data?.cached ?? false} />
       <div className="mt-5 flex items-center justify-between mb-5">
         <div>
-          <h1 className="text-2xl font-bold text-text dark:text-text">
+          <h1 className="text-2xl text-text">
             Truyện của tôi
           </h1>
-          <p className="text-sm text-text-mute dark:text-text-mute mt-0.5">
+          <p className="text-base text-text-mute mt-0.5">
             Tiếp tục đọc hoặc nghe từ nơi bạn dừng lại
           </p>
         </div>
         <div className="flex items-center gap-2">
           <Link
             href="/my-books/downloads"
-            className="inline-flex min-h-11 items-center rounded-xl border border-hairline px-3 text-xs font-semibold text-text-mute transition-[color,border-color,transform] hover:border-accent/40 hover:text-accent active:scale-[0.96]"
+            className="inline-flex min-h-11 items-center whitespace-nowrap rounded-lg border border-hairline bg-raised px-4 text-sm font-medium text-text transition-[background-color,border-color,transform] hover:border-field hover:bg-raised-hi active:scale-[0.96] motion-reduce:active:scale-100"
           >
             Tải xuống
           </Link>
           {entries.length > 0 && (
-            <span className="rounded-full bg-raised px-3 py-1.5 text-xs font-medium text-text-mute">
+            <span className="hidden sm:inline whitespace-nowrap text-sm text-text-mute tabular-nums">
               {entries.length} truyện
             </span>
           )}

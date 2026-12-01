@@ -79,7 +79,7 @@ export function Sheet({
     <div className="fixed inset-0 z-[70]" role="presentation">
       <button
         type="button"
-        className="absolute inset-0 size-full cursor-default bg-black/60 backdrop-blur-[2px]"
+        className="absolute inset-0 size-full cursor-default bg-ink/75"
         aria-label="Đóng nền"
         onClick={onClose}
       />
@@ -89,12 +89,12 @@ export function Sheet({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={description ? descriptionId : undefined}
-        className="animate-sheet-in fixed inset-x-0 mx-auto max-h-[min(80dvh,46rem)] max-w-2xl overflow-hidden rounded-t-2xl border border-b-0 border-hairline bg-surface shadow-[0_-20px_60px_rgba(0,0,0,0.55)]"
+        className="animate-sheet-in fixed inset-x-0 mx-auto max-h-[min(80dvh,46rem)] max-w-2xl overflow-hidden rounded-t-2xl border border-b-0 border-hairline bg-surface"
         style={{ bottom: bottomOffset }}
       >
         <div className="flex min-h-14 items-center gap-3 border-b border-hairline-soft px-4">
           <div className="min-w-0 flex-1">
-            <h2 id={titleId} className="truncate font-display text-xl font-semibold text-text">
+            <h2 id={titleId} className="truncate font-display text-xl font-medium text-text">
               {title}
             </h2>
             {description && (

@@ -43,8 +43,8 @@ export function AsyncState({
       }
       role={kind === "error" ? "alert" : "status"}
     >
-      <h2 className="font-display text-xl font-semibold text-text">{title}</h2>
-      {message && <p className="mt-1 text-sm leading-relaxed text-text-mute">{message}</p>}
+      <h2 className="font-display text-xl text-text">{title}</h2>
+      {message && <p className="mt-1 text-base leading-relaxed text-text-mute">{message}</p>}
       {onAction && (
         <ActionButton
           variant="secondary"
@@ -60,7 +60,7 @@ export function AsyncState({
 
 export function CachedContentNotice({ children }: { children: ReactNode }) {
   return (
-    <div className="rounded-xl border border-gold/25 bg-gold/10 px-3 py-2 text-xs leading-relaxed text-gold">
+    <div className="rounded-lg border border-gold/30 bg-gold/10 px-3 py-2 text-sm leading-relaxed text-text">
       {children}
     </div>
   );

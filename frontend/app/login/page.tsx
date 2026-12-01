@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { api } from "@/lib/api";
 import { setAuth } from "@/lib/auth";
 
@@ -50,25 +51,19 @@ export default function LoginPage() {
   return (
     <div className="max-w-sm mx-auto py-12">
       <div className="text-center mb-8">
-        <div className="w-14 h-14 bg-linear-to-br from-accent to-accent-dim rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
-          <svg
-            className="w-7 h-7 text-white"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-            />
-          </svg>
-        </div>
-        <h1 className="text-2xl font-bold text-text dark:text-text">
+        {/* The brand mark, not a generic avatar tile. */}
+        <Image
+          src="/brand/story-flame.svg"
+          alt=""
+          width={40}
+          height={45}
+          unoptimized
+          className="mx-auto mb-4 h-auto w-10"
+        />
+        <h1 className="text-2xl text-text">
           {mode === "login" ? "Đăng nhập" : "Tạo tài khoản"}
         </h1>
-        <p className="text-sm text-text-mute dark:text-text-mute mt-1">
+        <p className="text-base text-text-mute mt-1">
           {mode === "login"
             ? "Đăng nhập để đọc và nghe truyện"
             : "Tài khoản mới cần quản trị viên duyệt trước khi đăng nhập"}
@@ -77,45 +72,55 @@ export default function LoginPage() {
 
       <form
         onSubmit={handleSubmit}
-        className="bg-surface dark:bg-surface rounded-2xl border border-hairline-soft dark:border-hairline p-6 space-y-4 shadow-sm"
+        className="bg-surface rounded-2xl border border-hairline-soft p-6 space-y-4"
       >
         <div>
-          <label className="block text-sm font-medium text-text-dim dark:text-text-faint mb-1.5">
+          <label
+            htmlFor="login-email"
+            className="block text-sm font-medium text-text-dim mb-1.5"
+          >
             Email
           </label>
           <input
+            id="login-email"
             type="email"
+            autoComplete="email"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-hairline-soft dark:border-hairline bg-ink dark:bg-raised text-text dark:text-text text-base focus:ring-2 focus:ring-accent focus:border-accent outline-none transition-colors"
+            className="w-full h-12 px-3.5 rounded-lg border border-field bg-raised text-text text-base placeholder:text-text-faint outline-none transition-colors focus:border-accent focus:ring-2 focus:ring-accent/40"
             placeholder="email@example.com"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-text-dim dark:text-text-faint mb-1.5">
+          <label
+            htmlFor="login-password"
+            className="block text-sm font-medium text-text-dim mb-1.5"
+          >
             Mật khẩu
           </label>
           <input
+            id="login-password"
             type="password"
+            autoComplete={mode === "login" ? "current-password" : "new-password"}
             required
             minLength={6}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-hairline-soft dark:border-hairline bg-ink dark:bg-raised text-text dark:text-text text-base focus:ring-2 focus:ring-accent focus:border-accent outline-none transition-colors"
+            className="w-full h-12 px-3.5 rounded-lg border border-field bg-raised text-text text-base placeholder:text-text-faint outline-none transition-colors focus:border-accent focus:ring-2 focus:ring-accent/40"
             placeholder="Ít nhất 6 ký tự"
           />
         </div>
 
         {error && (
-          <div className="text-sm text-vermillion dark:text-vermillion bg-vermillion/10 dark:bg-vermillion/30 px-3.5 py-2.5 rounded-xl">
+          <div role="alert" className="text-sm text-vermillion bg-vermillion/10 border border-vermillion/30 px-3.5 py-2.5 rounded-lg">
             {error}
           </div>
         )}
 
         {notice && (
-          <div className="text-sm text-accent dark:text-accent bg-accent/10 dark:bg-accent/20 px-3.5 py-2.5 rounded-xl">
+          <div role="status" className="text-sm text-text bg-accent/10 border border-accent/30 px-3.5 py-2.5 rounded-lg">
             {notice}
           </div>
         )}
@@ -123,7 +128,7 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={loading}
-          className="min-h-11 w-full py-2.5 bg-accent text-white text-sm font-medium rounded-xl hover:bg-accent-dim active:scale-[0.96] disabled:opacity-50 transition-[transform,background-color,box-shadow,opacity] shadow-sm"
+          className="h-12 w-full bg-accent text-ink text-base font-medium rounded-lg hover:bg-accent-dim active:scale-[0.98] disabled:opacity-50 transition-[transform,background-color,opacity] motion-reduce:transition-none motion-reduce:active:scale-100"
         >
           {loading
             ? "Đang xử lý..."
@@ -132,7 +137,7 @@ export default function LoginPage() {
               : "Tạo tài khoản"}
         </button>
 
-        <div className="text-center text-sm text-text-mute dark:text-text-mute">
+        <div className="text-center text-sm text-text-mute">
           {mode === "login" ? (
             <>
               Chưa có tài khoản?{" "}
@@ -142,7 +147,7 @@ export default function LoginPage() {
                   setMode("signup");
                   setError("");
                 }}
-                className="text-accent dark:text-accent font-medium hover:underline"
+                className="inline-flex min-h-11 items-center font-medium text-accent underline-offset-4 hover:underline"
               >
                 Đăng ký
               </button>
@@ -156,7 +161,7 @@ export default function LoginPage() {
                   setMode("login");
                   setError("");
                 }}
-                className="text-accent dark:text-accent font-medium hover:underline"
+                className="inline-flex min-h-11 items-center font-medium text-accent underline-offset-4 hover:underline"
               >
                 Đăng nhập
               </button>
@@ -165,10 +170,10 @@ export default function LoginPage() {
         </div>
       </form>
 
-      <div className="text-center mt-6">
+      <div className="text-center mt-4">
         <Link
           href="/"
-          className="text-sm text-text-mute hover:text-text-dim dark:hover:text-text-faint transition-colors"
+          className="inline-flex min-h-11 items-center text-sm text-text-mute underline-offset-4 transition-colors hover:text-text hover:underline"
         >
           Quay lại trang chủ
         </Link>

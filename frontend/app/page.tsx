@@ -9,7 +9,6 @@ import { getRecentlyUpdatedBooks } from "@/lib/bookUpdates";
 import { isAdmin, isLoggedIn } from "@/lib/auth";
 import { SpotlightCard } from "@/components/books/SpotlightCard";
 import { BookScrollRow } from "@/components/books/BookScrollRow";
-import { getColorClasses } from "@/components/books/GenreManager";
 import { ConnectivityStatus } from "@/components/ui/ConnectivityStatus";
 import { AsyncState } from "@/components/ui/AsyncState";
 
@@ -35,16 +34,16 @@ function RecentCard({
   return (
     <Link
       href={`/listen?id=${book.id}&chapter=${chapter.id}`}
-      className="flex-none w-28 sm:w-33 group relative snap-start"
+      className="flex-none w-28 sm:w-33 group relative snap-start rounded-md transition-transform duration-200 ease-[cubic-bezier(0.2,0,0,1)] hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
-      <div className="aspect-2/3 rounded-md overflow-hidden bg-raised relative ring-1 ring-hairline-soft mb-2 shadow-[0_8px_22px_rgba(0,0,0,0.45)]">
+      <div className="image-outline aspect-2/3 rounded-md overflow-hidden bg-raised relative mb-2">
         {book.cover_url ? (
           <Image
             src={book.cover_url}
             alt={book.title}
             fill
             sizes="132px"
-            className="object-cover group-hover:scale-105 transition-transform duration-300"
+            className="object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none"
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center">
@@ -66,14 +65,14 @@ function RecentCard({
 
         {isLastChapter && (
           <div className="absolute bottom-1.5 left-1.5 right-1.5 flex justify-center">
-            <span className="font-mono text-[9px] tracking-widest uppercase px-1.5 py-0.5 rounded-sm bg-gold text-ink shadow-md">
+            <span className="text-xs font-medium px-1.5 py-0.5 rounded-sm bg-gold text-ink">
               ✓ Hoàn
             </span>
           </div>
         )}
 
         {!isLastChapter && book.total_chapters > 0 && (
-          <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-black/40">
+          <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-ink/60">
             <div
               className="h-full bg-accent transition-[width]"
               style={{
@@ -84,11 +83,11 @@ function RecentCard({
         )}
       </div>
 
-      <p className="text-xs font-semibold text-text line-clamp-2 leading-tight group-hover:text-accent transition-colors">
+      <p className="text-sm font-medium text-text line-clamp-2 leading-snug">
         {book.title}
       </p>
 
-      <p className="font-mono text-[10px] tracking-wider text-text-faint truncate mt-0.5">
+      <p className="font-mono text-xs text-text-mute truncate mt-1">
         Ch.{chapter.chapter_index + 1}/{book.total_chapters}
       </p>
     </Link>
@@ -234,23 +233,22 @@ export default function HomePage() {
           one-line pointer to what an account adds instead of "Đang nghe". */}
       {(hasBooks || isLoading) && (
         <div className="mb-7">
-          <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-text-mute">
+          <p className="text-xs font-medium text-text-mute">
             {loggedIn ? "Tủ sách của bạn" : "Thư viện truyện"}
           </p>
-          <h1 className="font-display text-3xl sm:text-4xl text-text leading-tight mt-1">
-            {greeting}, <span className="italic text-accent">đạo hữu</span>
+          <h1 className="font-display text-3xl sm:text-4xl text-text leading-snug mt-1">
+            {greeting}, đạo hữu
           </h1>
           {!loggedIn && (
             <Link
               href="/login"
-              className="inline-flex items-center gap-1.5 mt-2.5 text-sm text-text-mute hover:text-accent transition-colors group"
+              className="group mt-1.5 inline-flex min-h-11 items-center gap-1.5 text-base text-text-dim transition-colors hover:text-text"
             >
-              <span>
-                Đăng nhập để đồng bộ tiến độ nghe và tích lũy{" "}
-                <span className="italic text-accent">tu vi</span>
+              <span className="underline decoration-hairline decoration-1 underline-offset-4 transition-colors group-hover:decoration-accent">
+                Đăng nhập để đồng bộ tiến độ nghe và tích lũy tu vi
               </span>
               <svg
-                className="w-3.5 h-3.5 shrink-0 group-hover:translate-x-0.5 transition-transform"
+                className="w-4 h-4 shrink-0 text-accent transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth={2}
@@ -270,7 +268,7 @@ export default function HomePage() {
       {/* Empty-state hero */}
       {!hasBooks && !isLoading && !error && (
         <div className="text-center py-20 sm:py-28">
-          <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl mb-6 bg-accent/10 ring-1 ring-accent/30 shadow-[0_0_40px_var(--color-accent-glow)] animate-float">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-6 bg-raised">
             <svg
               className="w-10 h-10 text-accent"
               fill="none"
@@ -286,8 +284,7 @@ export default function HomePage() {
             </svg>
           </div>
           <h1 className="font-display text-3xl sm:text-4xl text-text mb-3">
-            Chào mừng đến{" "}
-            <span className="italic text-accent">TruyệnAudio</span>
+            Chào mừng đến TruyệnAudio
           </h1>
           <p className="text-text-mute max-w-md mx-auto mb-8 text-base leading-relaxed">
             Tải lên file EPUB để nghe hoặc đọc truyện tiếng Việt với giọng đọc
@@ -296,7 +293,7 @@ export default function HomePage() {
           {admin && (
             <Link
               href="/upload"
-              className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent px-6 py-3 font-medium text-ink shadow-[0_0_24px_var(--color-accent-glow)] transition-[background-color,transform] hover:bg-accent-dim active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent px-6 py-3 font-medium text-ink transition-[background-color,transform] hover:bg-accent-dim active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
             >
               <svg
                 className="w-5 h-5"
@@ -328,10 +325,10 @@ export default function HomePage() {
 
           <div className="flex items-center justify-between mb-5">
             <div>
-              <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-text-mute">
+              <p className="text-xs font-medium text-text-mute">
                 Khám phá
               </p>
-              <h2 className="font-display text-xl text-text leading-tight mt-0.5">
+              <h2 className="font-display text-xl sm:text-2xl text-text leading-snug mt-0.5">
                 Thư viện đang chờ
               </h2>
             </div>
@@ -364,7 +361,7 @@ export default function HomePage() {
                     </svg>
                   </Link>
                 )}
-                <span className="font-mono text-[10px] tracking-widest uppercase text-text-mute bg-raised border border-hairline-soft px-2.5 py-1 rounded-sm tabular-nums">
+                <span className="whitespace-nowrap text-sm text-text-mute tabular-nums">
                   {books.length} truyện
                 </span>
               </div>
@@ -390,20 +387,18 @@ export default function HomePage() {
           {loggedIn && myBookEntries.length > 0 && (
             <section className="mb-8">
               <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-2">
-                  <span className="w-1.5 h-4 rounded-sm bg-accent shrink-0 shadow-[0_0_10px_var(--color-accent-glow)]" />
-                  <h2 className="font-display text-lg text-text">Đang nghe</h2>
-                </div>
+                <h3 className="font-display text-base sm:text-lg text-text">Đang nghe</h3>
                 <Link
                   href="/profile"
-                  className="flex items-center gap-0.5 font-mono text-[10px] tracking-widest uppercase text-accent hover:text-accent-dim shrink-0"
+                  className="group/more -mr-2 inline-flex min-h-11 shrink-0 items-center gap-1 rounded-lg px-2 text-sm font-medium text-accent transition-colors hover:text-text"
                 >
                   Trang cá nhân
                   <svg
-                    className="w-3.5 h-3.5"
+                    aria-hidden="true"
+                    className="w-4 h-4 transition-transform group-hover/more:translate-x-0.5 motion-reduce:transition-none"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth={2.5}
+                    strokeWidth={2}
                     viewBox="0 0 24 24"
                   >
                     <path
@@ -439,7 +434,6 @@ export default function HomePage() {
               key={genre.id}
               title={genre.name}
               seeAllHref={`/search?genre=${genre.id}`}
-              colorDot={getColorClasses(genre.color).dot}
               books={genreBooks}
             />
           ))}

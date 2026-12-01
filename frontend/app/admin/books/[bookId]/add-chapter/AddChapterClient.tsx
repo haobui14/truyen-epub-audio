@@ -131,7 +131,7 @@ export default function AddChapterClient() {
         </span>
       </nav>
 
-      <h1 className="text-2xl font-bold text-text dark:text-text mb-6">
+      <h1 className="text-2xl font-medium text-text dark:text-text mb-6">
         Thêm chương mới
       </h1>
 
@@ -185,7 +185,7 @@ export default function AddChapterClient() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="flex items-center gap-2 bg-accent text-white font-medium px-5 py-2.5 rounded-lg hover:bg-accent-dim disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.98] transition-all"
+            className="flex items-center gap-2 bg-accent text-ink font-medium px-5 py-2.5 rounded-lg hover:bg-accent-dim disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.98] transition-all"
           >
             {isSubmitting ? (
               <>

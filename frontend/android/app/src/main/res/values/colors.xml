@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Matches the web app's dark "ink" palette + jade accent so native theming
+    <!-- Matches the web app's dark "ink" palette (warm near-black #121110) + jade accent (#69C7A2, from the story-flame mark) so native theming
          (window background, status bar, notification tint) is consistent and the
          Material default purple no longer leaks through. -->
-    <color name="ink">#1A1A1F</color>
-    <color name="brand_ink">#0D1117</color>
-    <color name="colorPrimary">#1A1A1F</color>
-    <color name="colorPrimaryDark">#141418</color>
-    <color name="colorAccent">#46B98E</color>
+    <color name="ink">#121110</color>
+    <color name="brand_ink">#121110</color>
+    <color name="colorPrimary">#121110</color>
+    <color name="colorPrimaryDark">#0C0B0A</color>
+    <color name="colorAccent">#69C7A2</color>
 </resources>

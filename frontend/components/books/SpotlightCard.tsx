@@ -6,32 +6,19 @@ import { GenreTag } from "@/components/books/GenreManager";
 
 export function SpotlightCard({ book }: { book: Book }) {
   return (
+    // A flat panel: the cover is the picture, no blurred copy of it behind
+    // the words and no scrim. The card lifts 2px and its cover zooms on hover.
     <Link
       href={`/book?id=${book.id}`}
-      className="group relative flex overflow-hidden rounded-lg bg-surface ring-1 ring-hairline shadow-[0_20px_50px_rgba(0,0,0,0.5)] hover:ring-accent/30 transition-[box-shadow,transform] duration-300 active:scale-[0.96]"
+      className="group relative flex overflow-hidden rounded-2xl border border-hairline bg-surface transition-[transform,border-color] duration-200 ease-[cubic-bezier(0.2,0,0,1)] hover:-translate-y-0.5 hover:border-field active:scale-[0.99] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
-      {book.cover_url && (
-        <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
-          <Image
-            src={book.cover_url}
-            alt=""
-            fill
-            className="object-cover blur-2xl scale-110 opacity-25"
-            sizes="100vw"
-            priority
-          />
-        </div>
-      )}
-      <div className="absolute inset-0 bg-linear-to-r from-ink/95 via-ink/85 to-ink/30" />
-      <div className="absolute inset-0 bg-linear-to-t from-ink/80 via-transparent to-transparent sm:hidden" />
-
       <div className="relative flex-none w-28 sm:w-44 md:w-52 aspect-2/3 overflow-hidden">
         {book.cover_url ? (
           <Image
             src={book.cover_url}
             alt={book.title}
             fill
-            className="object-cover group-hover:scale-105 transition-transform duration-500"
+            className="object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none"
             sizes="(max-width: 640px) 112px, (max-width: 768px) 176px, 208px"
             priority
           />
@@ -55,7 +42,7 @@ export function SpotlightCard({ book }: { book: Book }) {
       </div>
 
       <div className="relative flex flex-col justify-center px-5 py-5 sm:px-8 sm:py-7 flex-1 min-w-0">
-        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-xs uppercase tracking-[0.18em] text-vermillion mb-2 sm:mb-3">
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-text-mute mb-2 sm:mb-3">
           <svg
             className="w-3 h-3 flex-none"
             fill="currentColor"
@@ -66,18 +53,18 @@ export function SpotlightCard({ book }: { book: Book }) {
           {book.featured_label ?? "Nổi bật"}
         </span>
 
-        <h2 className="font-display text-xl sm:text-3xl md:text-4xl text-text leading-tight line-clamp-2 mb-1">
+        <h2 className="font-display text-xl sm:text-2xl text-text leading-snug line-clamp-2 mb-1">
           {book.title}
         </h2>
 
         {book.author && (
-          <p className="text-xs sm:text-sm text-text-mute mb-2 sm:mb-3 truncate italic font-display">
+          <p className="text-sm text-text-mute mb-2 sm:mb-3 truncate">
             {book.author}
           </p>
         )}
 
         {book.description && (
-          <p className="hidden sm:block text-sm text-text-mute leading-relaxed line-clamp-2 mb-4">
+          <p className="hidden sm:block max-w-[62ch] text-base text-text-dim leading-relaxed line-clamp-2 mb-4">
             {book.description}
           </p>
         )}
@@ -90,10 +77,10 @@ export function SpotlightCard({ book }: { book: Book }) {
           </div>
         )}
 
-        <div className="flex items-center gap-3 mt-auto pt-2 sm:pt-0">
-          <span className="inline-flex items-center gap-1.5 bg-accent group-hover:bg-accent-dim text-ink text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-md shadow-[0_0_18px_var(--color-accent-glow)] transition-colors">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mt-auto pt-2 sm:pt-0">
+          <span className="inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-accent px-4 text-sm font-medium text-ink transition-colors group-hover:bg-accent-dim">
             <svg
-              className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-none"
+              className="w-3.5 h-3.5 flex-none"
               fill="currentColor"
               viewBox="0 0 14 14"
             >
@@ -101,7 +88,7 @@ export function SpotlightCard({ book }: { book: Book }) {
             </svg>
             Nghe ngay
           </span>
-          <span className="inline-flex items-center gap-1 font-mono text-[10px] tracking-widest uppercase text-text-faint">
+          <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs text-text-mute">
             <svg
               className="w-3.5 h-3.5 flex-none"
               fill="none"

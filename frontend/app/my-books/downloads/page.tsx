@@ -60,11 +60,11 @@ export default function DownloadsPage() {
       <header className="mb-5 mt-5">
         <Link
           href="/my-books"
-          className="inline-flex min-h-11 items-center text-sm font-semibold text-accent"
+          className="-ml-1 inline-flex min-h-11 items-center rounded-lg px-1 text-sm text-text-mute transition-colors hover:text-text"
         >
           ← Truyện của tôi
         </Link>
-        <h1 className="font-display text-3xl font-semibold text-text">Tải xuống</h1>
+        <h1 className="font-display text-2xl text-text">Tải xuống</h1>
         <p className="mt-1 text-sm text-text-mute">
           Xóa bản tải sẽ không xóa tiến độ đọc hoặc nghe.
         </p>
@@ -73,10 +73,10 @@ export default function DownloadsPage() {
       <section className="mb-5 rounded-2xl border border-hairline bg-surface p-4">
         <div className="flex items-end justify-between gap-3">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-widest text-text-faint">
+            <p className="text-xs text-text-faint">
               Dữ liệu truyện
             </p>
-            <p className="mt-1 text-xl font-semibold tabular-nums text-text">
+            <p className="mt-1 text-xl font-medium tabular-nums text-text">
               {formatBytes(downloadedBytes)}
             </p>
           </div>
@@ -114,13 +114,13 @@ export default function DownloadsPage() {
           >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <h2 className="truncate font-semibold text-text">{book.book_title}</h2>
+                <h2 className="truncate font-medium text-text">{book.book_title}</h2>
                 <p className="mt-1 text-xs text-text-mute">
                   {book.completed_chapters}/{book.total_chapters} chương · {formatBytes(book.bytes_total)}
                 </p>
               </div>
               <span
-                className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide ${
+                className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-medium ${
                   book.status === "ready"
                     ? "bg-accent/10 text-accent"
                     : book.status === "downloading"
@@ -137,7 +137,7 @@ export default function DownloadsPage() {
             <div className="mt-3 flex gap-2">
               <Link
                 href={`/books/${book.book_id}`}
-                className="inline-flex min-h-11 flex-1 items-center justify-center rounded-xl border border-hairline px-3 text-sm font-semibold text-accent transition-[background-color,transform] hover:bg-accent/10 active:scale-[0.96]"
+                className="inline-flex min-h-11 flex-1 items-center justify-center rounded-xl border border-hairline px-3 text-sm font-medium text-accent transition-[background-color,transform] hover:bg-accent/10 active:scale-[0.96]"
               >
                 {book.status === "ready" ? "Kiểm tra cập nhật" : "Tiếp tục tải"}
               </Link>

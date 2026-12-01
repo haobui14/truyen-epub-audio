@@ -4,11 +4,11 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import type { Genre } from "@/types";
 
-// Genre color palette tuned for dark surfaces. `dot` is a saturated swatch
-// (used in scroll-row eyebrow markers); `bg`/`text` are subdued tints + light
-// labels for the GenreTag pill.
+// Genre color palette tuned for dark surfaces. `dot` is the swatch a GenreTag
+// shows beside the name (and the picker shows); `bg`/`text` are subdued tints
+// kept for callers that still colour a whole surface by genre.
 const COLOR_OPTIONS = [
-  { key: "indigo", bg: "bg-accent/15", text: "text-accent", dot: "bg-indigo-400" },
+  { key: "indigo", bg: "bg-accent/15", text: "text-accent", dot: "bg-accent" },
   { key: "purple", bg: "bg-purple-500/15", text: "text-vermillion", dot: "bg-vermillion" },
   { key: "pink", bg: "bg-pink-500/15", text: "text-pink-300", dot: "bg-pink-400" },
   { key: "rose", bg: "bg-rose-500/15", text: "text-rose-300", dot: "bg-rose-400" },
@@ -61,9 +61,9 @@ export function GenreTag({
 }) {
   const c = getColorClasses(genre.color);
   return (
-    <span
-      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium ${c.bg} ${c.text}`}
-    >
+    // One tag recipe: neutral chip, the genre's colour only in its dot.
+    <span className="inline-flex items-center gap-1.5 rounded-sm bg-raised-hi px-2 py-0.5 text-xs font-medium text-text-dim">
+      <span aria-hidden="true" className={`size-1.5 shrink-0 rounded-full ${c.dot}`} />
       {genre.name}
       {onRemove && (
         <button
@@ -72,8 +72,9 @@ export function GenreTag({
             e.stopPropagation();
             onRemove();
           }}
-          className="ml-0.5 cursor-pointer hover:opacity-70 active:opacity-50 transition-opacity leading-none p-0.5"
-          aria-label={`Remove ${genre.name}`}
+          // a small glyph with a 32px hit area laid past it (-m keeps the chip's size)
+          className="relative -my-1 -mr-1 ml-0.5 inline-flex size-6 cursor-pointer items-center justify-center rounded-full leading-none text-text-mute transition-colors before:absolute before:-inset-1 before:content-[''] hover:bg-hairline hover:text-text"
+          aria-label={`Bỏ thể loại ${genre.name}`}
         >
           ×
         </button>
@@ -220,7 +221,7 @@ export function GenreManager({ bookId }: GenreManagerProps) {
           Đã gán cho truyện này
         </p>
         {assignedIds.size === 0 ? (
-          <p className="text-xs text-text-mute dark:text-text-mute italic">
+          <p className="text-sm text-text-mute">
             Chưa gán thể loại nào
           </p>
         ) : (
@@ -296,7 +297,7 @@ export function GenreManager({ bookId }: GenreManagerProps) {
         {isLoading ? (
           <p className="text-xs text-text-mute">Đang tải...</p>
         ) : allGenres.length === 0 ? (
-          <p className="text-xs text-text-mute dark:text-text-mute italic">
+          <p className="text-sm text-text-mute">
             Chưa có thể loại nào
           </p>
         ) : (
@@ -329,7 +330,7 @@ export function GenreManager({ bookId }: GenreManagerProps) {
                       <button
                         type="submit"
                         disabled={updateMutation.isPending}
-                        className="text-xs px-3 py-1.5 bg-accent text-white rounded-lg hover:bg-accent-dim disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer font-medium"
+                        className="text-xs px-3 py-1.5 bg-accent text-ink rounded-lg hover:bg-accent-dim disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer font-medium"
                       >
                         {updateMutation.isPending ? "Đang lưu..." : "Lưu"}
                       </button>
@@ -455,7 +456,7 @@ export function GenreManager({ bookId }: GenreManagerProps) {
             <button
               type="submit"
               disabled={!newName.trim() || createMutation.isPending}
-              className="text-sm px-4 py-1.5 bg-accent text-white rounded-lg hover:bg-accent-dim disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer font-medium"
+              className="text-sm px-4 py-1.5 bg-accent text-ink rounded-lg hover:bg-accent-dim disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer font-medium"
             >
               {createMutation.isPending ? "Đang tạo..." : "Tạo & gán"}
             </button>

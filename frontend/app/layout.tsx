@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/inter";
-import "@fontsource/cormorant-garamond/400.css";
-import "@fontsource/cormorant-garamond/500.css";
-import "@fontsource/cormorant-garamond/600.css";
-import "@fontsource/cormorant-garamond/400-italic.css";
-import "@fontsource-variable/jetbrains-mono";
+// IBM Plex Sans (variable, weights 400 and 500 used) and IBM Plex Mono for
+// counts and times. Both ship the Vietnamese subset, so stacked marks
+// (ệ, ữ, ở) never fall back to another face mid-word.
+import "@fontsource-variable/ibm-plex-sans";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
 import "./globals.css";
 import { Providers } from "./providers";
 import { BottomNav } from "@/components/ui/BottomNav";
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1a1a1f",
+  themeColor: "#121110",
   viewportFit: "cover",
 };
 

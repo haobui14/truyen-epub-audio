@@ -3,21 +3,13 @@ import Image from "next/image";
 import type { Book } from "@/types";
 import { GenreTag } from "@/components/books/GenreManager";
 
-const STORY_STATUS_LABELS: Record<string, { label: string; classes: string }> =
+// Story status is a neutral tag; the dot carries the state (jade: finished,
+// gold: still coming out).
+const STORY_STATUS_LABELS: Record<string, { label: string; dot: string | null }> =
   {
-    completed: {
-      label: "Hoàn thành",
-      classes:
-        "bg-accent/15 dark:bg-accent/40/40 text-accent-dim dark:text-accent",
-    },
-    ongoing: {
-      label: "Đang ra",
-      classes: "bg-sky-100 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300",
-    },
-    unknown: {
-      label: "Chưa rõ",
-      classes: "bg-raised dark:bg-raised text-text-mute dark:text-text-mute",
-    },
+    completed: { label: "Hoàn thành", dot: "bg-accent" },
+    ongoing: { label: "Đang ra", dot: "bg-gold" },
+    unknown: { label: "Chưa rõ", dot: null },
   };
 
 export function BookListRow({ book }: { book: Book }) {
@@ -28,22 +20,22 @@ export function BookListRow({ book }: { book: Book }) {
   return (
     <Link
       href={`/book?id=${book.id}`}
-      className="flex items-start gap-3 sm:gap-4 bg-surface dark:bg-raised rounded-2xl border border-hairline-soft dark:border-hairline/60 hover:border-accent/40 dark:hover:border-accent/40/60 shadow-sm hover:shadow-md active:scale-[0.96] transition-[transform,box-shadow,border-color] duration-200 p-3 group"
+      className="flex items-start gap-3 sm:gap-4 rounded-2xl border border-hairline-soft bg-surface p-3 group transition-[background-color,border-color,transform] duration-200 hover:border-hairline hover:bg-raised active:scale-[0.99] motion-reduce:transition-none"
     >
       {/* Cover thumbnail */}
-      <div className="flex-none w-14 sm:w-16 aspect-2/3 rounded-xl overflow-hidden bg-linear-to-br from-raised to-raised-hi dark:from-raised dark:to-raised-hi relative shadow-sm">
+      <div className="image-outline flex-none w-14 sm:w-16 aspect-2/3 rounded-md overflow-hidden bg-raised relative">
         {book.cover_url ? (
           <Image
             src={book.cover_url}
             alt={book.title}
             fill
             sizes="64px"
-            className="object-cover group-hover:scale-105 transition-transform duration-300"
+            className="object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none"
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center">
             <svg
-              className="w-6 h-6 text-accent dark:text-accent-dim"
+              className="w-6 h-6 text-text-faint"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -62,24 +54,29 @@ export function BookListRow({ book }: { book: Book }) {
       {/* Content */}
       <div className="flex-1 min-w-0 py-0.5">
         {/* Title */}
-        <h3
-          className="font-semibold text-text dark:text-text text-sm leading-snug line-clamp-2 group-hover:text-accent dark:group-hover:text-accent transition-colors mb-0.5"
+        {/* h2: the rows sit straight under the search page's h1. */}
+        <h2
+          className="font-medium text-text text-base leading-snug line-clamp-2 mb-0.5"
           title={book.title}
         >
           {book.title}
-        </h3>
+        </h2>
 
         {/* Author */}
-        <p className="text-xs text-text-mute dark:text-text-mute truncate mb-2">
+        <p className="text-sm text-text-mute truncate mb-2">
           {book.author ?? "—"}
         </p>
 
         {/* Bottom row: badges + chapter count */}
         <div className="flex flex-wrap items-center gap-1.5">
           {/* Story status badge */}
-          <span
-            className={`inline-flex items-center text-[10px] font-semibold px-2 py-0.5 rounded-full ${storyStatus.classes}`}
-          >
+          <span className="inline-flex items-center gap-1.5 rounded-sm bg-raised-hi px-2 py-0.5 text-xs font-medium text-text-dim">
+            {storyStatus.dot && (
+              <span
+                aria-hidden="true"
+                className={`size-1.5 rounded-full ${storyStatus.dot}`}
+              />
+            )}
             {storyStatus.label}
           </span>
 
@@ -90,7 +87,7 @@ export function BookListRow({ book }: { book: Book }) {
                 <GenreTag key={g.id} genre={g} />
               ))}
               {book.genres.length > 2 && (
-                <span className="text-[10px] text-text-mute dark:text-text-mute">
+                <span className="text-xs text-text-mute">
                   +{book.genres.length - 2}
                 </span>
               )}
@@ -98,7 +95,7 @@ export function BookListRow({ book }: { book: Book }) {
           )}
 
           {/* Chapter count */}
-          <span className="ml-auto flex items-center gap-1 text-[11px] text-text-mute dark:text-text-mute flex-none">
+          <span className="ml-auto flex items-center gap-1 font-mono text-xs text-text-mute flex-none">
             <svg
               className="w-3 h-3"
               fill="none"
@@ -118,7 +115,7 @@ export function BookListRow({ book }: { book: Book }) {
       </div>
 
       {/* Chevron */}
-      <div className="flex-none self-center text-text-faint dark:text-text-dim group-hover:text-accent transition-colors">
+      <div className="flex-none self-center text-text-faint transition-[color,transform] group-hover:translate-x-0.5 group-hover:text-text motion-reduce:transition-none">
         <svg
           className="w-4 h-4"
           fill="none"

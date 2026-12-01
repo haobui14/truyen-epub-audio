@@ -12,7 +12,7 @@ export default function GlobalError({
       <body className="bg-ink dark:bg-ink flex items-center justify-center min-h-screen p-4">
         <div className="text-center max-w-sm">
           <p className="text-5xl mb-4">⚠️</p>
-          <h2 className="text-lg font-semibold text-text dark:text-text-dim mb-2">
+          <h2 className="text-lg font-medium text-text dark:text-text-dim mb-2">
             Đã xảy ra lỗi
           </h2>
           <p className="text-sm text-text-mute dark:text-text-mute mb-6">
@@ -20,7 +20,7 @@ export default function GlobalError({
           </p>
           <button
             onClick={reset}
-            className="px-5 py-2.5 rounded-xl bg-accent text-white text-sm font-medium hover:bg-accent-dim active:scale-95 transition"
+            className="px-5 py-2.5 rounded-xl bg-accent text-ink text-sm font-medium hover:bg-accent-dim active:scale-95 transition"
           >
             Thử lại
           </button>

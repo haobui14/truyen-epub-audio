@@ -17,10 +17,10 @@ export function ConnectivityStatus({ cached = false }: { cached?: boolean }) {
 
   return (
     <div
-      className={`flex min-h-11 items-center gap-2 rounded-xl border px-3 py-2 text-xs ${
+      className={`flex min-h-11 items-center gap-2 rounded-lg border px-3 py-1 text-sm ${
         online
           ? "border-hairline bg-raised text-text-mute"
-          : "border-gold/30 bg-gold/10 text-gold"
+          : "border-gold/30 bg-gold/10 text-text"
       }`}
       role="status"
     >
@@ -34,7 +34,7 @@ export function ConnectivityStatus({ cached = false }: { cached?: boolean }) {
       <button
         type="button"
         onClick={() => void refresh()}
-        className="min-h-11 shrink-0 rounded-lg px-2 font-semibold underline underline-offset-2 transition-[opacity,transform] active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
+        className="min-h-11 shrink-0 rounded-lg px-2 font-medium underline underline-offset-2 transition-[opacity,transform] active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
       >
         Thử lại
       </button>

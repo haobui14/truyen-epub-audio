@@ -101,7 +101,7 @@ export default function UploadPage() {
       <nav className="flex items-center gap-2 text-sm text-text-mute dark:text-text-mute mb-6">
         <Link
           href="/"
-          className="hover:text-accent dark:hover:text-accent transition-colors"
+          className="-ml-1 inline-flex min-h-11 items-center rounded-lg px-1 transition-colors hover:text-text"
         >
           Thư viện
         </Link>
@@ -123,11 +123,11 @@ export default function UploadPage() {
         </span>
       </nav>
 
-      <div className="bg-surface dark:bg-raised rounded-2xl border border-hairline-soft dark:border-hairline shadow-sm p-6 sm:p-8">
+      <div className="bg-surface dark:bg-raised rounded-2xl border border-hairline-soft dark:border-hairline p-6 sm:p-8">
         <div className="text-center mb-6">
-          <div className="inline-flex items-center justify-center w-12 h-12 bg-accent/15 dark:bg-accent/15 rounded-xl mb-3">
+          <div className="inline-flex items-center justify-center w-12 h-12 bg-raised rounded-xl mb-3">
             <svg
-              className="w-6 h-6 text-accent dark:text-accent"
+              className="w-6 h-6 text-text-dim"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -140,7 +140,7 @@ export default function UploadPage() {
               />
             </svg>
           </div>
-          <h1 className="text-xl font-bold text-text dark:text-text">
+          <h1 className="text-xl font-medium text-text dark:text-text">
             Tải lên truyện
           </h1>
           <p className="text-sm text-text-mute dark:text-text-mute mt-1">
@@ -182,7 +182,7 @@ export default function UploadPage() {
                       setCover(null);
                       setCoverPreview(null);
                     }}
-                    className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-vermillion text-white rounded-full flex items-center justify-center hover:bg-vermillion transition-colors"
+                    className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-vermillion text-ink rounded-full flex items-center justify-center hover:bg-vermillion transition-colors"
                   >
                     <svg
                       className="w-3 h-3"
@@ -211,7 +211,7 @@ export default function UploadPage() {
                 </div>
               )}
               <label className="flex-1 cursor-pointer">
-                <div className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-hairline dark:border-hairline hover:border-accent/40 hover:bg-accent/15 dark:hover:bg-accent/30 transition-colors text-sm text-text-dim dark:text-text-mute">
+                <div className="flex min-h-11 items-center gap-2 px-4 py-2.5 rounded-lg border border-hairline bg-raised hover:border-field hover:bg-raised-hi transition-colors text-sm text-text-dim">
                   <svg
                     className="w-4 h-4"
                     fill="none"
@@ -239,8 +239,8 @@ export default function UploadPage() {
           </div>
 
           {file && (
-            <div className="flex items-center gap-3 p-3 bg-accent/15 dark:bg-accent/50 rounded-xl border border-accent/30 dark:border-accent/40 animate-in">
-              <div className="w-9 h-9 bg-accent/15 dark:bg-accent/25 rounded-lg flex items-center justify-center shrink-0">
+            <div className="flex items-center gap-3 p-3 bg-raised rounded-lg border border-hairline animate-in">
+              <div className="w-9 h-9 bg-raised-hi rounded-lg flex items-center justify-center shrink-0">
                 <svg
                   className="w-4.5 h-4.5 text-accent dark:text-accent"
                   fill="none"
@@ -267,7 +267,8 @@ export default function UploadPage() {
                 <button
                   type="button"
                   onClick={() => setFile(null)}
-                  className="p-1 text-accent hover:text-accent hover:bg-accent/15 dark:hover:bg-accent/25 rounded-lg transition-colors"
+                  aria-label="Bỏ file đã chọn"
+                  className="inline-flex size-11 items-center justify-center text-text-mute hover:text-text hover:bg-raised-hi rounded-lg transition-colors"
                 >
                   <svg
                     className="w-4 h-4"
@@ -315,7 +316,7 @@ export default function UploadPage() {
             <button
               type="submit"
               disabled={!file || isUploading}
-              className="min-h-11 flex-1 flex items-center justify-center gap-2 bg-accent text-white font-semibold py-3 rounded-xl hover:bg-accent-dim active:scale-[0.96] disabled:opacity-50 disabled:cursor-not-allowed transition-[transform,background-color,box-shadow,opacity] shadow-sm hover:shadow-md"
+              className="min-h-11 flex-1 flex items-center justify-center gap-2 bg-accent text-ink font-medium py-3 rounded-xl hover:bg-accent-dim active:scale-[0.96] disabled:opacity-50 disabled:cursor-not-allowed transition-[transform,background-color,box-shadow,opacity]"
             >
               {isUploading ? (
                 <>
@@ -359,9 +360,9 @@ export default function UploadPage() {
       {/* Info section */}
       <div className="mt-6 grid grid-cols-3 gap-4">
         <div className="text-center p-3">
-          <div className="inline-flex items-center justify-center w-8 h-8 bg-blue-100 dark:bg-blue-950 rounded-lg mb-2">
+          <div className="inline-flex items-center justify-center w-8 h-8 bg-raised rounded-lg mb-2">
             <svg
-              className="w-4 h-4 text-blue-600 dark:text-blue-400"
+              className="w-4 h-4 text-text-dim"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -377,7 +378,7 @@ export default function UploadPage() {
           <p className="text-xs font-medium text-text-dim dark:text-text-faint">
             Tải lên
           </p>
-          <p className="text-[11px] text-text-mute dark:text-text-mute mt-0.5">
+          <p className="text-xs text-text-mute dark:text-text-mute mt-0.5">
             EPUB · PDF · TXT
           </p>
         </div>
@@ -400,14 +401,14 @@ export default function UploadPage() {
           <p className="text-xs font-medium text-text-dim dark:text-text-faint">
             Chuyển đổi
           </p>
-          <p className="text-[11px] text-text-mute dark:text-text-mute mt-0.5">
+          <p className="text-xs text-text-mute dark:text-text-mute mt-0.5">
             AI TTS
           </p>
         </div>
         <div className="text-center p-3">
-          <div className="inline-flex items-center justify-center w-8 h-8 bg-green-100 dark:bg-green-950 rounded-lg mb-2">
+          <div className="inline-flex items-center justify-center w-8 h-8 bg-raised rounded-lg mb-2">
             <svg
-              className="w-4 h-4 text-green-600 dark:text-green-400"
+              className="w-4 h-4 text-text-dim"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -429,7 +430,7 @@ export default function UploadPage() {
           <p className="text-xs font-medium text-text-dim dark:text-text-faint">
             Nghe & Đọc
           </p>
-          <p className="text-[11px] text-text-mute dark:text-text-mute mt-0.5">
+          <p className="text-xs text-text-mute dark:text-text-mute mt-0.5">
             Mọi lúc
           </p>
         </div>

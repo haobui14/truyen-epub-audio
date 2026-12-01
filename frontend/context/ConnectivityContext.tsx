@@ -22,9 +22,13 @@ interface ConnectivityValue {
 const ConnectivityContext = createContext<ConnectivityValue | null>(null);
 
 export function ConnectivityProvider({ children }: { children: ReactNode }) {
-  const [online, setOnline] = useState(
-    () => typeof navigator === "undefined" || navigator.onLine,
-  );
+  // Start "online" on the server and on the first client render alike, then
+  // read the real status after mount. Node 21+ defines a global `navigator`
+  // without `onLine`, so the old `typeof navigator === "undefined" ||
+  // navigator.onLine` was `undefined` on the server: the server rendered the
+  // offline notice, the browser rendered nothing, and React threw a
+  // hydration mismatch on every page that shows ConnectivityStatus.
+  const [online, setOnline] = useState(true);
   const [connectionType, setConnectionType] = useState<
     ConnectionType | "unknown"
   >("unknown");
@@ -77,7 +81,12 @@ export function ConnectivityProvider({ children }: { children: ReactNode }) {
     const onOffline = () => applyStatus(false, "none");
     window.addEventListener("online", onOnline);
     window.addEventListener("offline", onOffline);
+    // Opened while offline (a PWA served from cache): show it after mount.
+    const initialCheck = navigator.onLine
+      ? undefined
+      : window.setTimeout(() => void refresh(), 0);
     return () => {
+      window.clearTimeout(initialCheck);
       window.removeEventListener("online", onOnline);
       window.removeEventListener("offline", onOffline);
     };

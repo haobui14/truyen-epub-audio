@@ -127,18 +127,22 @@ export default function SearchClient() {
       <ConnectivityStatus cached={usingCachedBooks} />
       {/* Page title */}
       <div className="mb-5">
-        <h1 className="text-2xl font-bold text-text dark:text-text leading-tight">
+        <h1 className="text-2xl text-text leading-snug">
           Tìm kiếm
         </h1>
-        <p className="text-sm text-text-mute dark:text-text-mute mt-0.5">
+        {/* The line under the title is the search field's visible label. */}
+        <label
+          htmlFor="search-books"
+          className="block text-base text-text-mute mt-0.5"
+        >
           Tìm truyện theo tên, tác giả hoặc thể loại
-        </p>
+        </label>
       </div>
 
       {/* Search bar */}
       <div className="relative mb-4">
         <svg
-          className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-text-mute dark:text-text-mute pointer-events-none"
+          className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-text-mute pointer-events-none"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -151,12 +155,13 @@ export default function SearchClient() {
           />
         </svg>
         <input
+          id="search-books"
           ref={inputRef}
           type="search"
           placeholder="Tên truyện hoặc tác giả…"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="min-h-11 w-full rounded-2xl border border-hairline bg-surface py-3 pl-10 pr-12 text-sm text-text shadow-sm outline-none transition-[border-color,box-shadow] placeholder:text-text-faint focus:border-accent focus:ring-2 focus:ring-accent/40"
+          className="h-12 w-full rounded-lg border border-field bg-raised py-3 pl-10 pr-12 text-base text-text outline-none [&::-webkit-search-cancel-button]:appearance-none transition-[border-color,box-shadow] placeholder:text-text-faint focus:border-accent focus:ring-2 focus:ring-accent/40"
         />
         {query && (
           <button
@@ -185,18 +190,19 @@ export default function SearchClient() {
       <div className="space-y-3 mb-5">
         {/* Story status */}
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-text-mute dark:text-text-mute mb-2">
+          <p className="text-xs font-medium text-text-mute dark:text-text-mute mb-2">
             Tình trạng
           </p>
           <div className="flex gap-2 overflow-x-auto pb-0.5 scrollbar-none -mx-4 sm:mx-0 px-4 sm:px-0">
             {STORY_FILTER_OPTIONS.map((opt) => (
               <button
                 key={opt.value}
+                aria-pressed={storyFilter === opt.value}
                 onClick={() => setStoryFilter(opt.value)}
-                className={`min-h-11 flex-none whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium transition-[color,background-color,transform] active:scale-[0.96] ${
+                className={`min-h-11 flex-none whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium transition-[color,background-color,transform] active:scale-[0.96] ${
                   storyFilter === opt.value
-                    ? "bg-accent text-white shadow-sm"
-                    : "bg-raised dark:bg-raised text-text-dim dark:text-text-mute hover:bg-raised-hi dark:hover:bg-raised-hi"
+                    ? "bg-text text-ink hover:bg-text-dim"
+                    : "bg-raised text-text-dim hover:bg-raised-hi hover:text-text"
                 }`}
               >
                 {opt.label}
@@ -208,16 +214,17 @@ export default function SearchClient() {
         {/* Genre chips */}
         {usedGenres.length > 0 && (
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-text-mute dark:text-text-mute mb-2">
+            <p className="text-xs font-medium text-text-mute dark:text-text-mute mb-2">
               Thể loại
             </p>
             <div className="flex gap-2 overflow-x-auto pb-0.5 scrollbar-none -mx-4 sm:mx-0 px-4 sm:px-0">
               <button
+                aria-pressed={genreFilter === null}
                 onClick={() => setGenreFilter(null)}
-                className={`min-h-11 flex-none whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium transition-[color,background-color,transform] active:scale-[0.96] ${
+                className={`min-h-11 flex-none whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium transition-[color,background-color,transform] active:scale-[0.96] ${
                   genreFilter === null
-                    ? "bg-accent text-white shadow-sm"
-                    : "bg-raised dark:bg-raised text-text-dim dark:text-text-mute hover:bg-raised-hi dark:hover:bg-raised-hi"
+                    ? "bg-text text-ink hover:bg-text-dim"
+                    : "bg-raised text-text-dim hover:bg-raised-hi hover:text-text"
                 }`}
               >
                 Tất cả
@@ -225,13 +232,14 @@ export default function SearchClient() {
               {usedGenres.map((g) => (
                 <button
                   key={g.id}
+                  aria-pressed={genreFilter === g.id}
                   onClick={() =>
                     setGenreFilter(genreFilter === g.id ? null : g.id)
                   }
-                  className={`min-h-11 flex-none whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium transition-[color,background-color,transform] active:scale-[0.96] ${
+                  className={`min-h-11 flex-none whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium transition-[color,background-color,transform] active:scale-[0.96] ${
                     genreFilter === g.id
-                      ? "bg-accent text-white shadow-sm"
-                      : "bg-raised dark:bg-raised text-text-dim dark:text-text-mute hover:bg-raised-hi dark:hover:bg-raised-hi"
+                      ? "bg-text text-ink hover:bg-text-dim"
+                      : "bg-raised text-text-dim hover:bg-raised-hi hover:text-text"
                   }`}
                 >
                   {g.name}

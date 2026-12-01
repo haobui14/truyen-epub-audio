@@ -24,23 +24,34 @@ export function AppHeader() {
     // top (the logo header showed up twice on every tab). The fixed bottom
     // bars never ghost, so position this one the same way; AppMain pads its
     // top to make up for the header no longer being in normal flow.
+    // An opaque ground and one hairline: no blur, no see-through.
     <header
-      className="fixed inset-x-0 bg-ink/85 backdrop-blur-md border-b border-hairline-soft z-40"
+      className="fixed inset-x-0 bg-ink border-b border-hairline-soft z-40"
       style={{ top: "var(--sat)" }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2.5 group">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+        {/* First Tab stop: jumps past the header to the page. Hidden until
+            it takes the focus, then it sits over the logo. */}
+        <a
+          href="#noi-dung"
+          className="skip-link sr-only focus:not-sr-only focus:absolute focus:left-4 sm:focus:left-6 focus:top-1.5 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-lg focus:bg-accent focus:px-4 focus:text-sm focus:font-medium focus:text-ink"
+        >
+          Chuyển đến nội dung
+        </a>
+        <Link
+          href="/"
+          className="-ml-1 flex min-h-11 items-center gap-2 rounded-lg px-1"
+        >
           <Image
             src="/brand/story-flame.svg"
             alt=""
             width={32}
             height={36}
             unoptimized
-            className="h-9 w-8 shrink-0"
+            className="h-8 w-auto shrink-0"
           />
-          <span className="font-display text-lg tracking-tight text-text">
-            Truyện
-            <span className="italic text-accent ml-1">Audio</span>
+          <span className="font-display text-lg font-medium tracking-tight text-text">
+            Truyện Audio
           </span>
         </Link>
       </div>
@@ -54,7 +65,9 @@ export function AppMain({ children }: { children: React.ReactNode }) {
     pathname.startsWith("/listen") || pathname.startsWith("/read");
   return (
     <main
-      className={`flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 ${
+      id="noi-dung"
+      tabIndex={-1}
+      className={`flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 outline-none ${
         // pt-20 = the fixed header's h-14 plus the old py-6 breathing room.
         immersive ? "py-2" : "pt-20 pb-6"
       }`}
@@ -71,9 +84,11 @@ export function AppFooter() {
   if (immersive) return null;
 
   return (
-    <footer className="hidden sm:block border-t border-hairline-soft bg-ink/50 mt-auto">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-text-faint">
-        <p className="font-mono uppercase tracking-wider">
+    // mb-14 clears the fixed tab bar (h-14), which stays at every width: without
+    // it the footer sat underneath the bar and its link could not be reached.
+    <footer className="hidden sm:block border-t border-hairline-soft bg-ink mt-auto mb-14">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-text-faint">
+        <p>
           &copy; {new Date().getFullYear()} TruyệnAudio
         </p>
         <div className="flex items-center gap-4">
@@ -81,7 +96,7 @@ export function AppFooter() {
             href="https://drive.google.com/uc?export=download&id=1Qoya_-FwGndr76XoOMVq9hfJBaDCTCeL"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1 text-text-mute hover:text-accent transition-colors"
+            className="inline-flex min-h-11 items-center gap-1.5 text-text-mute underline-offset-4 hover:text-text hover:underline transition-colors"
           >
             <svg
               className="w-3.5 h-3.5"

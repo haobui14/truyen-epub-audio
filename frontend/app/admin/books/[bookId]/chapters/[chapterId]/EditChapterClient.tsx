@@ -127,11 +127,11 @@ function SplitChapterModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
-      <div className="w-full max-w-2xl max-h-[90vh] flex flex-col rounded-xl bg-surface dark:bg-surface shadow-2xl">
+      <div className="w-full max-w-2xl max-h-[90vh] flex flex-col rounded-xl bg-surface dark:bg-surface">
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-hairline-soft dark:border-hairline">
           <div>
-            <h2 className="text-base font-semibold text-text dark:text-text">
+            <h2 className="text-base font-medium text-text dark:text-text">
               Tách chương
             </h2>
             {parts.length >= 2 ? (
@@ -139,7 +139,7 @@ function SplitChapterModal({
                 Phát hiện {parts.length} phần — chỉnh tiêu đề rồi xác nhận
               </p>
             ) : (
-              <p className="text-xs text-orange-500 dark:text-orange-400 mt-0.5">
+              <p className="text-xs text-gold mt-0.5">
                 Không phát hiện tiêu đề chương — nhập ký tự phân cách bên dưới
               </p>
             )}
@@ -260,7 +260,7 @@ function SplitChapterModal({
             type="button"
             onClick={handleConfirm}
             disabled={parts.length < 2 || confirming}
-            className="flex items-center gap-2 px-4 py-2 text-sm font-medium bg-accent text-white rounded-lg hover:bg-accent-dim disabled:opacity-60 active:scale-[0.98] transition-all"
+            className="flex items-center gap-2 px-4 py-2 text-sm font-medium bg-accent text-ink rounded-lg hover:bg-accent-dim disabled:opacity-60 active:scale-[0.98] transition-all"
           >
             {confirming && <Spinner className="w-3.5 h-3.5" />}
             {confirming ? "Đang tách…" : `Tách thành ${parts.length} chương`}
@@ -608,7 +608,7 @@ export default function EditChapterClient() {
             <ul>
               {isNew && (
                 <li>
-                  <span className="flex items-center gap-2 px-3 py-2.5 bg-accent text-white text-xs">
+                  <span className="flex items-center gap-2 px-3 py-2.5 bg-accent text-ink text-xs">
                     <svg
                       className="w-3 h-3 shrink-0"
                       fill="none"
@@ -634,7 +634,7 @@ export default function EditChapterClient() {
                       href={`${editBasePath}${ch.id}`}
                       className={`flex items-center gap-2 px-3 py-2.5 text-xs transition-colors ${
                         isActive
-                          ? "bg-accent text-white"
+                          ? "bg-accent text-ink"
                           : "text-text-dim dark:text-text-faint hover:bg-raised dark:hover:bg-raised"
                       }`}
                     >
@@ -733,7 +733,7 @@ export default function EditChapterClient() {
         ) : (
           <form onSubmit={handleSave} className="space-y-5">
             <div className="flex items-center justify-between">
-              <h1 className="text-xl font-bold text-text dark:text-text">
+              <h1 className="text-xl font-medium text-text dark:text-text">
                 {isNew ? "Thêm chương mới" : "Chỉnh sửa chương"}
               </h1>
               {!isNew && (
@@ -742,7 +742,7 @@ export default function EditChapterClient() {
                     type="button"
                     onClick={() => setSplitModalOpen(true)}
                     disabled={!textContent.trim()}
-                    className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-gold dark:text-gold border border-gold/40 dark:border-amber-700 rounded-lg hover:bg-gold/10 dark:hover:bg-gold/30 transition-colors disabled:opacity-40"
+                    className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-gold dark:text-gold border border-gold/40 dark:border-gold/40 rounded-lg hover:bg-gold/10 dark:hover:bg-gold/30 transition-colors disabled:opacity-40"
                   >
                     <svg
                       className="w-3.5 h-3.5"
@@ -912,7 +912,7 @@ export default function EditChapterClient() {
               <button
                 type="submit"
                 disabled={saving}
-                className="flex items-center gap-2 bg-accent text-white text-sm font-medium px-5 py-2.5 rounded-lg hover:bg-accent-dim disabled:opacity-60 active:scale-[0.98] transition-all"
+                className="flex items-center gap-2 bg-accent text-ink text-sm font-medium px-5 py-2.5 rounded-lg hover:bg-accent-dim disabled:opacity-60 active:scale-[0.98] transition-all"
               >
                 {saving && <Spinner className="w-4 h-4" />}
                 {saving ? "Đang lưu…" : isNew ? "Thêm chương" : "Lưu thay đổi"}
