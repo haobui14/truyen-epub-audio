@@ -1770,7 +1770,8 @@ public class TtsPlaybackService extends MediaSessionService {
                     JSONObject json = new JSONObject(body);
                     text = json.optString("text_content", "");
                 }
-                List<String> chunks = splitChunksJava(text, 20, 4000);
+                // Title first, exactly as JS builds the chunks it pushes (I10).
+                List<String> chunks = splitChunksJava(SpeechText.build(title, text), 20, 4000);
 
                 mainHandler.post(() -> {
                     if (version != prefetchVersion) {
@@ -2176,7 +2177,8 @@ public class TtsPlaybackService extends MediaSessionService {
                     String body = doHttpGet(base + "/api/chapters/" + id + "/text", tok, true);
                     text = new JSONObject(body).optString("text_content", "");
                 }
-                chunks = splitChunksJava(text, 20, 4000);
+                // Title first, exactly as JS builds the chunks it pushes (I10).
+                chunks = splitChunksJava(SpeechText.build(title, text), 20, 4000);
             } catch (Exception e) {
                 Log.w(TAG, "resumeFromRestoredSession fetch failed", e);
             }
@@ -2387,6 +2389,7 @@ public class TtsPlaybackService extends MediaSessionService {
     }
 
     // Mirror of the JS regex in frontend/lib/textChunks.ts: /[^.!?\n]+[.!?\n]*/g.
+    // Input is SpeechText.build(title, text), never raw chapter text (I10).
     // MUST stay byte-identical in behavior to the TS splitter — Java's chunk
     // array indexes the progress JS reads back, but JS divides by ITS own chunk
     // count, so any tokenization drift skews the progress bar after a screen-off

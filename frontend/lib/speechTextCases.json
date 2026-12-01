@@ -1,0 +1,98 @@
+[
+  {
+    "name": "prepends the title as its own sentence",
+    "title": "Chương 487: Nặn một tiểu nhân đất",
+    "text": "Mấy bóng dáng Long tộc đồng loạt quỳ xuống.\nCúi đầu nhìn xuống.",
+    "expected": "Chương 487: Nặn một tiểu nhân đất.\n\nMấy bóng dáng Long tộc đồng loạt quỳ xuống.\nCúi đầu nhìn xuống."
+  },
+  {
+    "name": "keeps a title that already ends in a pause mark",
+    "title": "Chương 3: Nhân tộc? Huyết thực?",
+    "text": "Gió lạnh thổi qua.",
+    "expected": "Chương 3: Nhân tộc? Huyết thực?\n\nGió lạnh thổi qua."
+  },
+  {
+    "name": "trims spaces and newlines around the title",
+    "title": "  Chương 9: Gặp lại \n",
+    "text": "Trời đã sáng.",
+    "expected": "Chương 9: Gặp lại.\n\nTrời đã sáng."
+  },
+  {
+    "name": "skips when the text already opens with the same title",
+    "title": "Chương 2: Lý gia",
+    "text": "Chương 2: Lý gia\n\nLý gia là một gia tộc lớn.",
+    "expected": "Chương 2: Lý gia\n\nLý gia là một gia tộc lớn."
+  },
+  {
+    "name": "skips when the heading differs only in punctuation and case",
+    "title": "Chương 02: Vào vực sâu",
+    "text": "  chương 02 - vào VỰC SÂU  \nHắn bước xuống.",
+    "expected": "  chương 02 - vào VỰC SÂU  \nHắn bước xuống."
+  },
+  {
+    "name": "skips when the text opens with a different chapter heading",
+    "title": "Chương 2",
+    "text": "Chương 1472: Hồng Bân chết trận\nTrận chiến kết thúc.",
+    "expected": "Chương 1472: Hồng Bân chết trận\nTrận chiến kết thúc."
+  },
+  {
+    "name": "skips when the first line is the start of the title",
+    "title": "Chương 12: Đại chiến",
+    "text": "Chương 12\nĐại chiến bắt đầu.",
+    "expected": "Chương 12\nĐại chiến bắt đầu."
+  },
+  {
+    "name": "looks past blank and punctuation-only lines",
+    "title": "Chương 5: Mất tích",
+    "text": "\n  \n***\nChương 5: Mất tích\nKhông ai thấy hắn.",
+    "expected": "\n  \n***\nChương 5: Mất tích\nKhông ai thấy hắn."
+  },
+  {
+    "name": "does not mistake a sentence starting with Phần for a heading",
+    "title": "Chương 7: Bí mật",
+    "text": "Phần lớn mọi người không biết.",
+    "expected": "Chương 7: Bí mật.\n\nPhần lớn mọi người không biết."
+  },
+  {
+    "name": "never speaks the app-name placeholder",
+    "title": "TruyệnAudio",
+    "text": "Một ngày nọ.",
+    "expected": "Một ngày nọ."
+  },
+  {
+    "name": "never speaks the now-playing placeholder",
+    "title": "Đang phát...",
+    "text": "Một ngày nọ.",
+    "expected": "Một ngày nọ."
+  },
+  {
+    "name": "no title leaves the text alone",
+    "title": "",
+    "text": "Một ngày nọ.",
+    "expected": "Một ngày nọ."
+  },
+  {
+    "name": "an empty chapter stays empty",
+    "title": "Chương 8: Trống",
+    "text": "",
+    "expected": ""
+  },
+  {
+    "name": "a whitespace-only chapter stays as it is",
+    "title": "Chương 8: Trống",
+    "text": "  \n\n ",
+    "expected": "  \n\n "
+  },
+  {
+    "name": "English chapter headings count as headings",
+    "title": "Chapter 4: The Gate",
+    "text": "Chapter 4 - The Gate\nHe walked in.",
+    "expected": "Chapter 4 - The Gate\nHe walked in."
+  },
+  {
+    "name": "decomposed Vietnamese text compares equal to composed",
+    "title": "Chương 6: Thiên kiếp",
+    "text": "Chương 6: Thiên kiếp\nSấm nổ vang trời.",
+    "expected": "Chương 6: Thiên kiếp\nSấm nổ vang trời."
+  }
+]

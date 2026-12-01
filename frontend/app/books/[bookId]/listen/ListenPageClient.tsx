@@ -48,7 +48,7 @@ import { isLoggedIn, getUser, getToken } from "@/lib/auth";
 import { SpeechPlayer } from "@/components/player/SpeechPlayer";
 import { Spinner } from "@/components/ui/Spinner";
 import { usePlayerContext } from "@/context/PlayerContext";
-import { splitIntoChunks } from "@/lib/textChunks";
+import { buildSpeechText, splitIntoChunks } from "@/lib/textChunks";
 import {
   canUseCachedChapterText,
 } from "@/lib/chapterTextCache";
@@ -550,11 +550,18 @@ export default function ListenPage() {
   // the highlighted chunk always matches the audio. Re-splitting the
   // reconstructed text could drift a boundary by one sentence.
   const nativeChunks = chapterText?.native_chunks ?? null;
+  // Highlight chunks come from the SPOKEN text (title + chapter text, see
+  // buildSpeechText) so chunk N here is the chunk N the player is reading.
+  const currentChapterTitle = currentChapter?.title;
   const chunks = useMemo(
     () =>
       nativeChunks ??
-      (chapterTextContent ? splitIntoChunks(chapterTextContent) : []),
-    [nativeChunks, chapterTextContent],
+      (chapterTextContent
+        ? splitIntoChunks(
+            buildSpeechText(currentChapterTitle, chapterTextContent),
+          )
+        : []),
+    [nativeChunks, chapterTextContent, currentChapterTitle],
   );
   const highlightedTextVirtualizer = useVirtualizer({
     count: chunks.length,
@@ -755,6 +762,7 @@ export default function ListenPage() {
   //   fetch. The Java side buffers calls that arrive before playChunks runs
   //   (race-condition safety) so the chapters are never lost.
   const nextChapterText = nextChapterTextData?.text_content ?? null;
+  const nextChapterTitle = nextChapter?.title;
 
   // Effect A: hand Java the full chapter playlist (self-fetch metadata only)
   useEffect(() => {
@@ -873,7 +881,8 @@ export default function ListenPage() {
         // chapter itself arrives via Java's self-fetch chain, which also now
         // delivers strictly in playlist order (see I9 in docs/android-player.md).
         if (!text) break;
-        const chunks = splitChunks(text);
+        // ch.title, never the "Đang phát..." label below: Java speaks this.
+        const chunks = splitChunks(buildSpeechText(ch.title, text));
         if (chunks.length === 0) break; // no speakable text = a gap too
         cachedItems.push({
           chunks,
@@ -915,8 +924,19 @@ export default function ListenPage() {
     )
       return;
     if (totalChunks === 0 || chunkIndex < totalChunks - 3) return;
-    prefetchNextChapterAudio(nextChapterId, nextChapterText, voice);
-  }, [chunkIndex, totalChunks, nextChapterId, nextChapterText, voice]);
+    prefetchNextChapterAudio(
+      nextChapterId,
+      buildSpeechText(nextChapterTitle, nextChapterText),
+      voice,
+    );
+  }, [
+    chunkIndex,
+    totalChunks,
+    nextChapterId,
+    nextChapterTitle,
+    nextChapterText,
+    voice,
+  ]);
 
   // Keep the active virtualized chunk centered without mounting the whole book.
   useEffect(() => {
@@ -1088,7 +1108,10 @@ export default function ListenPage() {
       chapterId: chapterId!,
       chapter: currentChapter,
       book,
-      text: chapterText?.text_content,
+      // Spoken text: chapter title first (see buildSpeechText).
+      text: chapterText?.text_content
+        ? buildSpeechText(currentChapter.title, chapterText.text_content)
+        : chapterText?.text_content,
       isLoadingText,
       onPrev: prevChapter ? () => navigateTo(prevChapter) : null,
       onNext: nextChapter ? () => navigateTo(nextChapter) : null,
@@ -1141,7 +1164,11 @@ export default function ListenPage() {
                 target.id,
               ]);
               if (td?.text_content)
-                prefetchNextChapterAudio(target.id, td.text_content, v);
+                prefetchNextChapterAudio(
+                  target.id,
+                  buildSpeechText(target.title, td.text_content),
+                  v,
+                );
             }
             autoPlayNextRef.current = true;
             // Same rule as the native auto-advance branch: only navigate if

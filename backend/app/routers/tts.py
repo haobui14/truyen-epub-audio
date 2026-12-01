@@ -118,9 +118,10 @@ async def chapter_full_audio(
 
     # ── 2. Fetch chapter text ─────────────────────────────────────────────────
     from app.services import storage_service
+    from app.services.speech_text import build_speech_text
     chapter = (
         db.table("chapters")
-        .select("id")
+        .select("id, title")
         .eq("id", chapter_id)
         .maybe_single()
         .execute()
@@ -131,6 +132,8 @@ async def chapter_full_audio(
     text = (await storage_service.get_chapter_text(chapter_id)).strip()
     if not text:
         raise HTTPException(status_code=422, detail="Chapter has no text content")
+    # Read the chapter title first, as the player does (frontend buildSpeechText).
+    text = build_speech_text(chapter.data.get("title"), text)
 
     # ── 3. On-the-fly generation ──────────────────────────────────────────────
     # For edge-tts: chunk the text (edge-tts can stall on very long inputs)
